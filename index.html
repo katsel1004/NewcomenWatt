@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>고등학교 2학년 역학과 에너지: 뉴커먼과 와트의 증기기관 비교</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- KaTeX 수학 수식 렌더링 CSS & JS CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Pretendard 웹폰트 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+  <style>
+    /* 기본 박스 모델만 전역 적용 (KaTeX 내부 수학 폰트 보호를 위해 * 선택자에 font-family 지정 금지) */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #020617;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* 커스텀 슬라이더 디자인 */
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #334155;
+      border-radius: 9999px;
+      height: 6px;
+      outline: none;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 18px;
+      width: 18px;
+      border-radius: 50%;
+      background: #38bdf8;
+      cursor: pointer;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+      transition: transform 0.12s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type=range]::-moz-range-thumb {
+      height: 18px;
+      width: 18px;
+      border-radius: 50%;
+      background: #38bdf8;
+      cursor: pointer;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+    }
+
+    /* Glassmorphism 패널 스타일 */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* KaTeX 폰트 보호 및 수식 정렬 */
+    .katex-inline {
+      display: inline-block;
+      vertical-align: baseline;
+    }
+    .katex {
+      font-size: 1.03em;
+      line-height: 1.18;
+      white-space: nowrap;
+      font-weight: 400;
+    }
+    .katex .mfrac {
+      font-size: 1.05em;
+    }
+    .dash-metric .katex {
+      font-size: 0.96em;
+    }
+    #concept-body p {
+      line-height: 1.85;
+      word-break: keep-all;
+    }
+    #concept-body h3 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    /* 열손실 경고 배너 부드러운 맥동 */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: translateY(0); }
+      50% { opacity: 0.86; transform: translateY(-2px); }
+    }
+    .loss-pulse {
+      animation: softPulse 1.3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+  <!-- ===================== 상단 헤더 & 모드 선택 탭 ===================== -->
+  <header class="w-full bg-slate-900/95 border-b border-slate-800 px-4 py-3 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+      <!-- 제목 영역 -->
+      <div class="flex items-center gap-3 text-center md:text-left">
+        <div class="p-2.5 bg-gradient-to-tr from-sky-500 to-indigo-600 rounded-xl shadow-lg shadow-sky-500/20 flex-shrink-0">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-50 tracking-tight leading-snug">
+            고등학교 2학년 역학과 에너지: 뉴커먼과 와트의 증기기관 비교
+          </h1>
+          <p class="text-xs text-slate-400">
+            열기관 단원 도입 탐구 · 대기압 기관 vs 분리 응축기 기관의 구조·열효율(<span class="katex-inline" data-tex="e"><i>e</i></span>) 비교
+          </p>
+        </div>
+      </div>
+
+      <!-- 2개 기관 선택 탭 (동시 비교 모드 제거) -->
+      <nav class="flex p-1 bg-slate-800/90 rounded-xl border border-slate-700/70 text-xs sm:text-sm gap-1" aria-label="증기기관 선택">
+        <button id="tab-newcomen" type="button" onclick="setMode('newcomen')"
+          class="px-4 py-2 rounded-lg font-bold transition-all duration-200 cursor-pointer">
+          1. 뉴커먼 기관
+        </button>
+        <button id="tab-watt" type="button" onclick="setMode('watt')"
+          class="px-4 py-2 rounded-lg font-medium transition-all duration-200 cursor-pointer">
+          2. 와트 기관
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== 메인 콘텐츠 그리드 ===================== -->
+  <main class="max-w-7xl mx-auto w-full p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-grow">
+
+    <!-- 좌측 영역: 2D 증기기관 시뮬레이션 & 컨트롤 패널 (lg:col-span-7) -->
+    <section class="lg:col-span-7 flex flex-col gap-3">
+      <div class="glass-panel rounded-2xl p-3 sm:p-4 flex flex-col h-full">
+
+        <!-- 캔버스 상단 상태 표시줄 -->
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2.5 pb-2 border-b border-slate-800/90">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="canvas-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-400 border border-sky-500/30">
+              1. 토머스 뉴커먼 대기압 기관 (1712)
+            </span>
+            <span id="phase-badge" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-200 border border-slate-700">
+              1단계: 증기 유입 (팽창)
+            </span>
+            <span id="cycle-count-label" class="text-xs text-slate-400 font-mono">
+              사이클: 0회
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 text-[11px] text-slate-400">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>고온(100°C)</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>냉각</span>
+          </div>
+        </div>
+
+        <!-- 메인 2D 시뮬레이션 캔버스 영역 -->
+        <div class="relative w-full aspect-[16/10] rounded-xl bg-slate-950 overflow-hidden border border-slate-800">
+          <canvas id="simCanvas" class="w-full h-full block"></canvas>
+
+          <!-- 열손실 경고 팝업 (뉴커먼 기관 전용, 와트 기관에서는 절대 표시되지 않음) -->
+          <div id="heat-loss-banner"
+            class="hidden absolute top-2.5 right-2.5 px-3 py-1.5 rounded-lg bg-red-950/90 border border-red-500/60 text-red-200 text-[11px] sm:text-xs font-semibold shadow-xl flex items-center gap-1.5 loss-pulse pointer-events-none">
+            <svg class="w-4 h-4 text-red-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+            <span>열손실 발생! 실린더 재가열 (<span class="katex-inline" data-tex="Q_{\text{loss}}"><i>Q</i><sub>loss</sub></span>)</span>
+          </div>
+        </div>
+
+        <!-- 하단 인터랙티브 컨트롤 바 -->
+        <div class="mt-3 flex flex-col gap-3 bg-slate-900/85 p-3 rounded-xl border border-slate-800">
+          <!-- 첫째 줄: 재생 / 1단계 / 초기화 / 속도 -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-play" type="button" onclick="togglePlay()"
+                class="px-3.5 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-md shadow-sky-500/20 flex items-center gap-1.5 cursor-pointer">
+                <svg id="icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+                <span id="text-play">일시정지</span>
+              </button>
+
+              <button id="btn-step" type="button" onclick="advanceOneStep()"
+                class="px-3 py-2 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 active:scale-95 text-indigo-300 border border-indigo-500/40 text-xs sm:text-sm font-semibold transition-all flex items-center gap-1 cursor-pointer"
+                title="다음 작동 단계까지 즉시 이동 후 정지">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
+                </svg>
+                <span>1단계</span>
+              </button>
+
+              <button type="button" onclick="resetSimulation()"
+                class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 text-xs sm:text-sm font-medium transition-all border border-slate-700 flex items-center gap-1 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span>초기화</span>
+              </button>
+            </div>
+
+            <!-- 재생 속도 선택 버튼 -->
+            <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs">
+              <span class="text-slate-400 px-1.5 font-medium">속도</span>
+              <button type="button" onclick="setSpeed(0.5)" id="speed-05" class="px-2.5 py-1 rounded text-slate-400 hover:text-white cursor-pointer">0.5x</button>
+              <button type="button" onclick="setSpeed(1.0)" id="speed-10" class="px-2.5 py-1 rounded bg-slate-800 text-sky-400 font-bold cursor-pointer">1.0x</button>
+              <button type="button" onclick="setSpeed(2.0)" id="speed-20" class="px-2.5 py-1 rounded text-slate-400 hover:text-white cursor-pointer">2.0x</button>
+            </div>
+          </div>
+
+          <!-- 둘째 줄: 보일러 공급 열량 슬라이더 & 시각화 토글 -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+            <div class="flex items-center gap-2.5 min-w-[210px] flex-1">
+              <label for="slider-qin" class="text-xs text-slate-300 whitespace-nowrap font-medium">
+                보일러 공급 열량률 (<span class="katex-inline" data-tex="\dot{Q}_{\text{in}}"><i>Q̇</i><sub>in</sub></span>):
+              </label>
+              <input type="range" id="slider-qin" min="60" max="240" step="10" value="120" oninput="onQinChange(this.value)" class="w-full">
+              <span id="val-qin-label" class="text-xs font-mono text-sky-400 w-16 text-right font-semibold">120 kW</span>
+            </div>
+
+            <div class="flex items-center gap-4 text-xs text-slate-300">
+              <label class="flex items-center gap-1.5 cursor-pointer py-1">
+                <input type="checkbox" id="chk-particles" checked onchange="state.showParticles = this.checked" class="w-4 h-4 rounded bg-slate-800 border-slate-600 accent-sky-500 cursor-pointer">
+                <span>증기 입자</span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer py-1">
+                <input type="checkbox" id="chk-heatflow" checked onchange="state.showHeatFlow = this.checked" class="w-4 h-4 rounded bg-slate-800 border-slate-600 accent-red-500 cursor-pointer">
+                <span>열 흐름 (<span class="katex-inline" data-tex="Q_{\text{loss}}"><i>Q</i><sub>loss</sub></span>)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 우측 영역: 실시간 P-V 그래프 & 열역학 계측 데이터 대시보드 (lg:col-span-5) -->
+    <section class="lg:col-span-5 flex flex-col gap-4">
+
+      <!-- 실시간 P-V 그래프 카드 -->
+      <div class="glass-panel rounded-2xl p-4 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
+          <div class="flex items-center gap-2">
+            <div id="pv-dot" class="w-2.5 h-2.5 rounded-full bg-sky-400"></div>
+            <h2 class="text-sm font-bold text-slate-100">실시간 <span class="katex-inline" data-tex="P\text{-}V"><i>P</i>-<i>V</i></span> 그래프</h2>
+          </div>
+          <span class="text-[11px] text-slate-400">닫힌 내부 면적 = 1사이클 한 일 (<span class="katex-inline" data-tex="W"><i>W</i></span>)</span>
+        </div>
+
+        <div class="relative w-full aspect-[16/10] bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+          <canvas id="pvCanvas" class="w-full h-full block"></canvas>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pt-0.5">
+          <span class="flex items-center gap-1.5">
+            <span class="inline-block w-4 border-t border-dashed border-amber-400"></span>
+            대기압 기준선 (<span class="katex-inline" data-tex="P_{\text{atm}} = 101.3\,\mathrm{kPa}"><i>P</i><sub>atm</sub> = 101.3 kPa</span>)
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="inline-block w-3 h-0.5 bg-white"></span>
+            현재 사이클 진행 경로
+          </span>
+        </div>
+      </div>
+
+      <!-- 열역학 계측 데이터 대시보드 -->
+      <div class="glass-panel rounded-2xl p-4 flex flex-col gap-3">
+        <div class="border-b border-slate-800 pb-2 flex items-center justify-between">
+          <h2 class="text-sm font-bold text-slate-100">열역학 계측 데이터 대시보드</h2>
+          <span class="text-[11px] text-slate-400">실시간 상태 · 누적 에너지</span>
+        </div>
+
+        <!-- 실린더 내부 물리량 3종 -->
+        <div class="grid grid-cols-3 gap-2 text-center dash-metric">
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <p class="text-[11px] text-slate-400">실린더 압력 (<span class="katex-inline" data-tex="P"><i>P</i></span>)</p>
+            <p id="dash-p" class="text-sm sm:text-base font-bold font-mono text-sky-400 mt-0.5">101.3 <span class="text-[11px] font-normal">kPa</span></p>
+          </div>
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <p class="text-[11px] text-slate-400">내부 온도 (<span class="katex-inline" data-tex="T"><i>T</i></span>)</p>
+            <p id="dash-t" class="text-sm sm:text-base font-bold font-mono text-amber-400 mt-0.5">100.0 <span class="text-[11px] font-normal">°C</span></p>
+          </div>
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <p class="text-[11px] text-slate-400">실린더 부피 (<span class="katex-inline" data-tex="V"><i>V</i></span>)</p>
+            <p id="dash-v" class="text-sm sm:text-base font-bold font-mono text-indigo-400 mt-0.5">0.010 <span class="text-[11px] font-normal">m³</span></p>
+          </div>
+        </div>
+
+        <!-- 에너지 수지(Q_in, Q_out, W) 및 열효율(e) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 dash-metric">
+          <div class="bg-slate-900/75 p-3 rounded-xl border border-slate-800 flex flex-col justify-between gap-1.5">
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-slate-400">누적 공급 열량 (<span class="katex-inline" data-tex="Q_{\text{in}}"><i>Q</i><sub>in</sub></span>)</span>
+              <span id="dash-qin" class="font-mono text-red-400 font-bold">0.0 kJ</span>
+            </div>
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-slate-400">누적 방출 열량 (<span class="katex-inline" data-tex="Q_{\text{out}}"><i>Q</i><sub>out</sub></span>)</span>
+              <span id="dash-qout" class="font-mono text-slate-300 font-bold">0.0 kJ</span>
+            </div>
+            <div class="flex justify-between items-center text-xs pt-1.5 border-t border-slate-800">
+              <span class="text-slate-300 font-medium">누적 한 일 (<span class="katex-inline" data-tex="W"><i>W</i></span>)</span>
+              <span id="dash-work" class="font-mono text-emerald-400 font-bold">0.0 kJ</span>
+            </div>
+            <div class="text-[10px] text-slate-500 pt-0.5 text-right">
+              1사이클 기준: <span id="dash-cycle-summary"></span>
+            </div>
+          </div>
+
+          <!-- 열효율(e) 강조 카드 -->
+          <div id="eff-card" class="bg-gradient-to-br from-slate-900 to-slate-900/95 p-3 rounded-xl border border-sky-500/40 flex flex-col justify-center items-center text-center relative overflow-hidden">
+            <div id="eff-glow" class="absolute -right-4 -bottom-4 w-20 h-20 bg-sky-500/15 rounded-full blur-xl pointer-events-none"></div>
+            <span id="eff-title" class="text-xs font-semibold text-sky-400 tracking-wide">
+              열효율 (<span class="katex-inline" data-tex="e = \frac{W}{Q_{\text{in}}} \times 100\%"><i>e</i> = <i>W</i>/<i>Q</i><sub>in</sub> × 100%</span>)
+            </span>
+            <div class="my-1 flex items-baseline gap-0.5">
+              <span id="dash-eff" class="text-3xl font-extrabold font-mono text-sky-400">1.0</span>
+              <span id="dash-eff-unit" class="text-sm font-bold text-sky-500">%</span>
+            </div>
+            <span id="dash-eff-sub" class="text-[11px] text-slate-400">뉴커먼: ~1.0% (재가열 손실 막대함)</span>
+          </div>
+        </div>
+
+        <!-- 열역학 제1법칙 요약 확인 바 -->
+        <div class="text-[11px] text-slate-400 bg-slate-900/60 border border-slate-800/80 rounded-lg px-3 py-1.5 flex items-center justify-between gap-2">
+          <span>동일 부피 변화 (<span class="katex-inline" data-tex="\Delta V = 0.040\,\mathrm{m}^3">Δ<i>V</i> = 0.040 m³</span>) 기준</span>
+          <span class="text-slate-300"><span class="katex-inline" data-tex="Q_{\text{in}} = Q_{\text{out}} + W"><i>Q</i><sub>in</sub> = <i>Q</i><sub>out</sub> + <i>W</i></span></span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 하단 개념 설명 카드 (탭 전환 시 동적 변경) -->
+    <section class="lg:col-span-12">
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-slate-800">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div id="concept-icon-wrap" class="p-1.5 rounded-lg bg-sky-500/20 text-sky-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+          <h2 id="concept-title" class="text-sm sm:text-base font-bold text-slate-100">
+            개념 학습: 토머스 뉴커먼의 대기압 증기기관 (1712)
+          </h2>
+        </div>
+
+        <div id="concept-body" class="text-xs sm:text-sm text-slate-300 leading-relaxed grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+          <!-- 자바스크립트에서 현재 선택된 기관에 맞게 채워짐 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== 푸터 ===================== -->
+  <footer class="w-full text-center py-3 px-4 text-xs text-slate-500 border-t border-slate-900 bg-slate-950">
+    고등학교 2학년 역학과 에너지 단원 도입용 시뮬레이션 · 단일 HTML5 Canvas &amp; KaTeX 웹앱
+  </footer>
+
+  <!-- ===================== 시뮬레이션 & 물리 엔진 스크립트 ===================== -->
+  <script>
+    // ------------------------------------------------------------------------
+    // 1. 물리 상수 및 기관 사양 정의 (열역학 제1법칙 & 열효율 e 정확 일치)
+    // ------------------------------------------------------------------------
+    const P_ATM = 101.3;          // 표준 대기압 (kPa)
+    const V_MIN = 0.010;          // 최소 실린더 부피 (m³)
+    const V_MAX = 0.050;          // 최대 실린더 부피 (m³)
+    const DELTA_V = V_MAX - V_MIN; // 1사이클 부피 변화량 (0.040 m³)
+
+    // 두 기관 모두 동일 부피 변화(ΔV = 0.040 m³) 기준
+    // 뉴커먼: ΔP = 80.0 kPa -> W = 3.2 kJ, Q_in = 320.0 kJ (증기 95.0 + 재가열 손실 225.0), e = 1.0%
+    // 와트:   ΔP = 112.5 kPa -> W = 4.5 kJ, Q_in = 100.0 kJ (재가열 손실 0.0), Q_out = 95.5 kJ, e = 4.5%
+    const SPEC = {
+      newcomen: {
+        pHigh: 101.3,
+        pLow: 21.3,
+        qInSteam: 95.0,
+        qLossReheat: 225.0,
+        qInCycle: 320.0,
+        qOutCond: 91.8,
+        qOutCycle: 316.8,
+        workCycle: 3.2,
+        effCycle: 1.0,
+        phaseDurations: [1.3, 1.0, 1.3, 1.2],
+        phaseNames: [
+          '1단계: 증기 유입 (팽창)',
+          '2단계: 직접 냉각수 분사 (응축)',
+          '3단계: 대기압 하강 (배수 일)',
+          '4단계: 실린더 재가열 (열손실)'
+        ]
+      },
+      watt: {
+        pHigh: 132.5,
+        pLow: 20.0,
+        qInSteam: 100.0,
+        qLossReheat: 0.0,
+        qInCycle: 100.0,
+        qOutCond: 95.5,
+        qOutCycle: 95.5,
+        workCycle: 4.5,
+        effCycle: 4.5,
+        phaseDurations: [1.0, 0.45, 1.0, 0.35],
+        phaseNames: [
+          '1단계: 고온 증기 유입 (팽창)',
+          '2단계: 분리 응축기 배기 (응축)',
+          '3단계: 압력차 하강 (회전 일)',
+          '4단계: 신속 복귀 (항온 유지)'
+        ]
+      }
+    };
+
+    // 전체 시뮬레이터 런타임 상태 객체
+    const state = {
+      mode: 'newcomen',   // 'newcomen' | 'watt'
+      isRunning: true,
+      speed: 1.0,
+      qInRate: 120,       // 보일러 공급 열량률 (kW)
+      showParticles: true,
+      showHeatFlow: true,
+      simClock: 0,        // 누적 애니메이션 시각 (일시정지 시 입자·불꽃 정지용)
+
+      newcomen: createEngineState('newcomen'),
+      watt: createEngineState('watt')
+    };
+
+    // 개별 기관 초기 상태 생성 함수
+    function createEngineState(type) {
+      const sp = SPEC[type];
+      return {
+        phase: 0,           // 0, 1, 2, 3
+        progress: 0,        // 현재 단계 진행도 (0 ~ 1)
+        pistonPos: 0,       // 0 (하사점) ~ 1 (상사점)
+        cycles: 0,
+        temp: 100.0,        // 실린더 내부 증기 온도 (°C)
+        wallTemp: 100.0,    // 실린더 금속 벽면 온도 (°C)
+        pressure: sp.pHigh, // 실린더 내부 압력 (kPa)
+        volume: V_MIN,      // 실린더 내부 부피 (m³)
+        qIn: 0.0,           // 누적 공급 열량 (kJ)
+        qOut: 0.0,          // 누적 방출 열량 (kJ)
+        work: 0.0,          // 누적 유효 한 일 (kJ)
+        efficiency: sp.effCycle, // 열효율 e (%)
+        flywheelAngle: -Math.PI / 2, // 와트 플라이휠 각도 (rad)
+        currentCyclePV: [{ v: V_MIN, p: sp.pHigh }], // 현재 사이클 진행 궤적
+        completedCyclePV: buildReferenceLoop(sp),   // 1사이클 전체 닫힌 궤적
+        particles: createParticles(38),
+        condParticles: createParticles(18),
+        waterDrops: Array.from({ length: 12 }, (_, i) => ({ t: i / 12 }))
+      };
+    }
+
+    // 1사이클 완전한 닫힌 P-V 궤적 생성
+    function buildReferenceLoop(sp) {
+      const loop = [];
+      const steps = 24;
+      for (let i = 0; i <= steps; i++) loop.push({ v: V_MIN + (i / steps) * DELTA_V, p: sp.pHigh });
+      for (let i = 1; i <= steps; i++) loop.push({ v: V_MAX, p: sp.pHigh - (i / steps) * (sp.pHigh - sp.pLow) });
+      for (let i = 1; i <= steps; i++) loop.push({ v: V_MAX - (i / steps) * DELTA_V, p: sp.pLow });
+      for (let i = 1; i <= steps; i++) loop.push({ v: V_MIN, p: sp.pLow + (i / steps) * (sp.pHigh - sp.pLow) });
+      return loop;
+    }
+
+    // 입자 배열 생성
+    function createParticles(count) {
+      return Array.from({ length: count }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        size: 1.8 + Math.random() * 2.2
+      }));
+    }
+
+    // 캔버스 참조
+    const simCanvas = document.getElementById('simCanvas');
+    const simCtx = simCanvas.getContext('2d');
+    const pvCanvas = document.getElementById('pvCanvas');
+    const pvCtx = pvCanvas.getContext('2d');
+
+    // ------------------------------------------------------------------------
+    // 2. KaTeX 결정론적 렌더링 및 고해상도 캔버스 초기화
+    // ------------------------------------------------------------------------
+    // 중복 MathML 겹침을 방지하기 위해 output: 'html' 사용, CDN 실패 시 안전한 HTML 폴백 유지
+    function tex(latex, fallbackHtml = '') {
+      try {
+        if (typeof katex !== 'undefined' && typeof katex.renderToString === 'function') {
+          return katex.renderToString(latex, {
+            throwOnError: false,
+            displayMode: false,
+            strict: false,
+            output: 'html'
+          });
+        }
+      } catch (err) {
+        console.warn('KaTeX rendering skipped:', latex, err);
+      }
+      return fallbackHtml || latex;
+    }
+
+    function renderAllMath(root = document) {
+      if (!root || typeof root.querySelectorAll !== 'function') return;
+      root.querySelectorAll('.katex-inline[data-tex]').forEach(el => {
+        const latex = el.getAttribute('data-tex');
+        if (!latex) return;
+        if (!el.hasAttribute('data-fallback')) {
+          el.setAttribute('data-fallback', el.innerHTML);
+        }
+        el.innerHTML = tex(latex, el.getAttribute('data-fallback'));
+      });
+    }
+
+    // 캔버스 CSS 크기 및 DPR 동기화 (리사이즈 시 누적 scale 버그 방지)
+    function resizeCanvases() {
+      const dpr = window.devicePixelRatio || 1;
+
+      const simRect = simCanvas.getBoundingClientRect();
+      if (simRect.width > 0 && simRect.height > 0) {
+        simCanvas.width = Math.round(simRect.width * dpr);
+        simCanvas.height = Math.round(simRect.height * dpr);
+        simCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      const pvRect = pvCanvas.getBoundingClientRect();
+      if (pvRect.width > 0 && pvRect.height > 0) {
+        pvCanvas.width = Math.round(pvRect.width * dpr);
+        pvCanvas.height = Math.round(pvRect.height * dpr);
+        pvCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvases();
+      renderSimCanvas();
+      renderPVCanvas();
+    });
+
+    // 초기화 진입점 (window load 완료 후 폰트·KaTeX 반영 및 루프 시작)
+    window.addEventListener('load', () => {
+      resizeCanvases();
+      renderAllMath(document);
+      setMode('newcomen');
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          resizeCanvases();
+          renderSimCanvas();
+          renderPVCanvas();
+        });
+      }
+      lastFrameTime = performance.now();
+      requestAnimationFrame(mainLoop);
+    });
+
+    // ------------------------------------------------------------------------
+    // 3. UI 컨트롤 이벤트 핸들러
+    // ------------------------------------------------------------------------
+    function setMode(mode) {
+      state.mode = mode;
+
+      ['newcomen', 'watt'].forEach(m => {
+        const btn = document.getElementById(`tab-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          const activeColor = mode === 'newcomen'
+            ? 'bg-sky-500 text-slate-950 shadow-sky-500/25'
+            : 'bg-emerald-500 text-slate-950 shadow-emerald-500/25';
+          btn.className = `px-4 py-2 rounded-lg font-bold transition-all duration-200 shadow-md cursor-pointer ${activeColor}`;
+        } else {
+          btn.className = 'px-4 py-2 rounded-lg font-medium transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-700/60 cursor-pointer';
+        }
+      });
+
+      const badge = document.getElementById('canvas-badge');
+      const pvDot = document.getElementById('pv-dot');
+      const effCard = document.getElementById('eff-card');
+      const effGlow = document.getElementById('eff-glow');
+      const effTitle = document.getElementById('eff-title');
+      const effNum = document.getElementById('dash-eff');
+      const effUnit = document.getElementById('dash-eff-unit');
+      const effSub = document.getElementById('dash-eff-sub');
+      const cycleSum = document.getElementById('dash-cycle-summary');
+      const conceptIcon = document.getElementById('concept-icon-wrap');
+
+      if (mode === 'newcomen') {
+        badge.textContent = '1. 토머스 뉴커먼 대기압 기관 (1712)';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-400 border border-sky-500/30';
+        pvDot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400';
+        effCard.className = 'bg-gradient-to-br from-slate-900 to-slate-900/95 p-3 rounded-xl border border-sky-500/40 flex flex-col justify-center items-center text-center relative overflow-hidden';
+        effGlow.className = 'absolute -right-4 -bottom-4 w-20 h-20 bg-sky-500/15 rounded-full blur-xl pointer-events-none';
+        effTitle.className = 'text-xs font-semibold text-sky-400 tracking-wide';
+        effNum.className = 'text-3xl font-extrabold font-mono text-sky-400';
+        effUnit.className = 'text-sm font-bold text-sky-500';
+        effSub.textContent = '뉴커먼: ~1.0% (재가열 손실 막대함)';
+        cycleSum.innerHTML = tex('W = 3.2\\,\\mathrm{kJ},\\ Q_{\\text{in}} = 320.0\\,\\mathrm{kJ}', '<i>W</i> = 3.2 kJ, <i>Q</i><sub>in</sub> = 320.0 kJ');
+        conceptIcon.className = 'p-1.5 rounded-lg bg-sky-500/20 text-sky-400';
+      } else {
+        badge.textContent = '2. 제임스 와트 분리 응축기 기관 (1769)';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+        pvDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        effCard.className = 'bg-gradient-to-br from-slate-900 to-slate-900/95 p-3 rounded-xl border border-emerald-500/40 flex flex-col justify-center items-center text-center relative overflow-hidden';
+        effGlow.className = 'absolute -right-4 -bottom-4 w-20 h-20 bg-emerald-500/15 rounded-full blur-xl pointer-events-none';
+        effTitle.className = 'text-xs font-semibold text-emerald-400 tracking-wide';
+        effNum.className = 'text-3xl font-extrabold font-mono text-emerald-400';
+        effUnit.className = 'text-sm font-bold text-emerald-500';
+        effSub.textContent = '와트: ~4.5% (뉴커먼 대비 4.5배↑)';
+        cycleSum.innerHTML = tex('W = 4.5\\,\\mathrm{kJ},\\ Q_{\\text{in}} = 100.0\\,\\mathrm{kJ}', '<i>W</i> = 4.5 kJ, <i>Q</i><sub>in</sub> = 100.0 kJ');
+        conceptIcon.className = 'p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400';
+      }
+
+      // 와트 기관 전환 시 열손실 팝업 즉시 강제 숨김
+      hideHeatLossBanner();
+      updateConceptText(mode);
+      renderAllMath(document);
+      resetSimulation();
+    }
+
+    function hideHeatLossBanner() {
+      const banner = document.getElementById('heat-loss-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function togglePlay() {
+      setRunning(!state.isRunning);
+    }
+
+    function setRunning(running) {
+      state.isRunning = running;
+      const text = document.getElementById('text-play');
+      const icon = document.getElementById('icon-play');
+      const btn = document.getElementById('btn-play');
+      if (running) {
+        text.textContent = '일시정지';
+        icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+        btn.className = 'px-3.5 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-md shadow-sky-500/20 flex items-center gap-1.5 cursor-pointer';
+      } else {
+        text.textContent = '재생';
+        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        btn.className = 'px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-md shadow-emerald-500/20 flex items-center gap-1.5 cursor-pointer';
+      }
+    }
+
+    // 1단계 진행 버튼: 현재 단계가 끝날 때까지 미세 보간하며 전진한 뒤 일시정지
+    function advanceOneStep() {
+      setRunning(false);
+      const eng = state[state.mode];
+      const targetPhase = eng.phase;
+      const sp = SPEC[state.mode];
+      const subStepDt = (sp.phaseDurations[targetPhase] * (120 / state.qInRate)) / 20;
+
+      for (let guard = 0; guard < 30 && eng.phase === targetPhase; guard++) {
+        stepEngine(state.mode, subStepDt);
+        state.simClock += subStepDt;
+      }
+      renderSimCanvas();
+      renderPVCanvas();
+      updateDashboard();
+    }
+
+    function setSpeed(sp) {
+      state.speed = sp;
+      const map = [
+        { val: 0.5, id: 'speed-05' },
+        { val: 1.0, id: 'speed-10' },
+        { val: 2.0, id: 'speed-20' }
+      ];
+      map.forEach(item => {
+        const el = document.getElementById(item.id);
+        if (!el) return;
+        el.className = item.val === sp
+          ? 'px-2.5 py-1 rounded bg-slate-800 text-sky-400 font-bold cursor-pointer'
+          : 'px-2.5 py-1 rounded text-slate-400 hover:text-white cursor-pointer';
+      });
+    }
+
+    function onQinChange(val) {
+      state.qInRate = parseFloat(val);
+      const label = document.getElementById('val-qin-label');
+      if (label) label.textContent = `${val} kW`;
+    }
+
+    function resetSimulation() {
+      state.newcomen = createEngineState('newcomen');
+      state.watt = createEngineState('watt');
+      state.simClock = 0;
+      hideHeatLossBanner();
+      updateDashboard();
+      renderSimCanvas();
+      renderPVCanvas();
+    }
+
+    // ------------------------------------------------------------------------
+    // 4. 메인 루프 및 정확한 단계별 열역학 적분 엔진
+    // ------------------------------------------------------------------------
+    let lastFrameTime = 0;
+
+    function mainLoop(now) {
+      const rawDt = Math.min((now - lastFrameTime) / 1000, 0.05);
+      lastFrameTime = now;
+      const dt = rawDt * state.speed;
+
+      if (state.isRunning) {
+        state.simClock += dt;
+        stepEngine(state.mode, dt);
+      }
+
+      renderSimCanvas();
+      renderPVCanvas();
+      updateDashboard();
+
+      requestAnimationFrame(mainLoop);
+    }
+
+    // 현재 단계 진행분(dProg)을 [0, 1] 내로 정확히 클램핑하여 에너지 보존 오차 제거
+    function stepEngine(mode, dt) {
+      const e = state[mode];
+      const sp = SPEC[mode];
+      const speedScale = state.qInRate / 120; // 보일러 열량률에 비례해 사이클 회전 속도 상승
+      const phaseDuration = sp.phaseDurations[e.phase] / speedScale;
+      const dProg = Math.min(1 - e.progress, dt / phaseDuration);
+      e.progress += dProg;
+
+      if (mode === 'newcomen') {
+        // ---- 토머스 뉴커먼 대기압 기관 ----
+        if (e.phase === 0) {
+          // 1단계: 증기 유입 및 팽창 (피스톤 상승, 상사점 도달)
+          e.pistonPos = e.progress;
+          e.volume = V_MIN + e.pistonPos * DELTA_V;
+          e.pressure = sp.pHigh;
+          e.temp = 100.0;
+          e.wallTemp = 100.0;
+          e.qIn += sp.qInSteam * dProg;
+        } else if (e.phase === 1) {
+          // 2단계: 실린더 내 직접 냉각수 분사 (급랭·응축 -> 진공 생성, 벽면도 냉각됨)
+          e.pistonPos = 1.0;
+          e.volume = V_MAX;
+          e.pressure = sp.pHigh - e.progress * (sp.pHigh - sp.pLow);
+          e.temp = 100.0 - e.progress * 65.0;
+          e.wallTemp = 100.0 - e.progress * 65.0;
+          e.qOut += sp.qOutCond * dProg;
+        } else if (e.phase === 2) {
+          // 3단계: 대기압 하강 (피스톤 내려가며 수중 펌프 끌어올려 배수 일 수행)
+          e.pistonPos = 1.0 - e.progress;
+          e.volume = V_MIN + e.pistonPos * DELTA_V;
+          e.pressure = sp.pLow;
+          e.temp = 35.0;
+          e.wallTemp = 35.0;
+          e.work += sp.workCycle * dProg;
+        } else if (e.phase === 3) {
+          // 4단계: 차가워진 실린더 벽면 재가열 (막대한 열손실 Q_loss 발생)
+          e.pistonPos = 0.0;
+          e.volume = V_MIN;
+          e.pressure = sp.pLow + e.progress * (sp.pHigh - sp.pLow);
+          e.temp = 35.0 + e.progress * 65.0;
+          e.wallTemp = 35.0 + e.progress * 65.0;
+          e.qIn += sp.qLossReheat * dProg;
+          e.qOut += sp.qLossReheat * dProg;
+        }
+      } else {
+        // ---- 제임스 와트 분리 응축기 기관 ----
+        // 플라이휠 각도를 단계에 정확히 동기화하여 연속 크랭크 회전 구현
+        if (e.phase === 0) {
+          // 1단계: 고온 증기 유입 (크랭크 -π/2 -> +π/2 - 0.14)
+          e.flywheelAngle = -Math.PI / 2 + e.progress * (Math.PI - 0.14);
+          e.pistonPos = (Math.sin(e.flywheelAngle) + 1) / 2;
+          e.volume = V_MIN + e.pistonPos * DELTA_V;
+          e.pressure = sp.pHigh;
+          e.temp = 100.0;
+          e.wallTemp = 100.0; // 증기 재킷 덕분에 항상 100°C 유지!
+          e.qIn += sp.qInSteam * dProg;
+        } else if (e.phase === 1) {
+          // 2단계: 분리 응축기 밸브 개방 (크랭크 상사점 부근 통과, 증기 배출·응축)
+          e.flywheelAngle = Math.PI / 2 - 0.14 + e.progress * 0.28;
+          e.pistonPos = 1.0;
+          e.volume = V_MAX;
+          e.pressure = sp.pHigh - e.progress * (sp.pHigh - sp.pLow);
+          e.temp = 100.0 - e.progress * 55.0;
+          e.wallTemp = 100.0; // 실린더 벽면은 여전히 100°C 유지!
+          e.qOut += sp.qOutCond * dProg;
+        } else if (e.phase === 2) {
+          // 3단계: 압력차 하강 (크랭크 +π/2 + 0.14 -> +3π/2 - 0.14, 플라이휠 회전 일)
+          e.flywheelAngle = Math.PI / 2 + 0.14 + e.progress * (Math.PI - 0.28);
+          e.pistonPos = (Math.sin(e.flywheelAngle) + 1) / 2;
+          e.volume = V_MIN + e.pistonPos * DELTA_V;
+          e.pressure = sp.pLow;
+          e.temp = 45.0;
+          e.wallTemp = 100.0;
+          e.work += sp.workCycle * dProg;
+        } else if (e.phase === 3) {
+          // 4단계: 신속 복귀 (실린더 재가열 열손실 없음)
+          e.flywheelAngle = (3 * Math.PI) / 2 - 0.14 + e.progress * 0.14;
+          e.pistonPos = 0.0;
+          e.volume = V_MIN;
+          e.pressure = sp.pLow + e.progress * (sp.pHigh - sp.pLow);
+          e.temp = 45.0 + e.progress * 55.0;
+          e.wallTemp = 100.0;
+        }
+      }
+
+      // 증기 입자 이동 업데이트
+      updateParticles(e.particles, dt * (0.6 + e.temp / 120));
+      updateParticles(e.condParticles, dt * 0.9);
+      e.waterDrops.forEach(d => {
+        d.t = (d.t + dt * 1.45) % 1;
+      });
+
+      // 현재 사이클 P-V 경로 기록 (1사이클 안에서 지워지지 않고 계속 유지)
+      const lastPt = e.currentCyclePV[e.currentCyclePV.length - 1];
+      if (!lastPt || Math.abs(lastPt.v - e.volume) > 0.0004 || Math.abs(lastPt.p - e.pressure) > 0.8) {
+        e.currentCyclePV.push({ v: e.volume, p: e.pressure });
+      }
+
+      // 단계 전환 및 사이클 완료 처리
+      if (e.progress >= 1 - 1e-6) {
+        e.progress = 0;
+        e.phase = (e.phase + 1) % 4;
+
+        if (e.phase === 0) {
+          e.cycles++;
+          // 사이클 완결 시 누적 에너지 수지 부동소수점 미세 오차 정규화
+          e.qIn = e.cycles * sp.qInCycle;
+          e.qOut = e.cycles * sp.qOutCycle;
+          e.work = e.cycles * sp.workCycle;
+          e.efficiency = (e.work / e.qIn) * 100; // 뉴커먼 정확히 1.0%, 와트 정확히 4.5%
+          e.flywheelAngle = -Math.PI / 2;
+
+          // 새 사이클 시작 전 현재 궤적을 완결 궤적으로 보관하고 초기화
+          e.completedCyclePV = buildReferenceLoop(sp);
+          e.currentCyclePV = [{ v: V_MIN, p: sp.pHigh }];
+        }
+      }
+    }
+
+    function updateParticles(list, dt) {
+      list.forEach(p => {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.x < 0.04) { p.x = 0.04; p.vx = Math.abs(p.vx); }
+        if (p.x > 0.96) { p.x = 0.96; p.vx = -Math.abs(p.vx); }
+        if (p.y < 0.05) { p.y = 0.05; p.vy = Math.abs(p.vy); }
+        if (p.y > 0.95) { p.y = 0.95; p.vy = -Math.abs(p.vy); }
+      });
+    }
+
+    // ------------------------------------------------------------------------
+    // 5. 캔버스용 공학 도해 · KaTeX 수식 렌더링 헬퍼
+    // ------------------------------------------------------------------------
+    function drawVarSub(ctx, mainSym, subText, x, y, fontSize, color, align = 'left') {
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.textBaseline = 'alphabetic';
+
+      const mainFont = `italic ${fontSize}px "KaTeX_Math", "Times New Roman", Georgia, serif`;
+      const subFont = `normal ${Math.round(fontSize * 0.72)}px "KaTeX_Main", "Times New Roman", Georgia, serif`;
+
+      ctx.font = mainFont;
+      const wMain = ctx.measureText(mainSym).width;
+      ctx.font = subFont;
+      const wSub = ctx.measureText(subText).width;
+      const totalW = wMain + wSub + 0.6;
+
+      let startX = x;
+      if (align === 'center') startX = x - totalW / 2;
+      else if (align === 'right') startX = x - totalW;
+
+      ctx.textAlign = 'left';
+      ctx.font = mainFont;
+      ctx.fillText(mainSym, startX, y);
+      ctx.font = subFont;
+      ctx.fillText(subText, startX + wMain + 0.6, y + fontSize * 0.28);
+      ctx.restore();
+      return totalW;
+    }
+
+    // 배경 청사진 격자 및 조명
+    function drawBlueprintBg(ctx, w, h) {
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+      bgGrad.addColorStop(0, '#04091a');
+      bgGrad.addColorStop(0.65, '#0b1428');
+      bgGrad.addColorStop(1, '#101a30');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 중앙 은은한 스튜디오 스포트라이트
+      const spot = ctx.createRadialGradient(w * 0.44, h * 0.42, 40, w * 0.44, h * 0.42, 340);
+      spot.addColorStop(0, 'rgba(56, 189, 248, 0.08)');
+      spot.addColorStop(1, 'rgba(2, 6, 23, 0)');
+      ctx.fillStyle = spot;
+      ctx.fillRect(0, 0, w, h);
+
+      // 미세한 엔지니어링 그리드
+      ctx.save();
+      for (let gx = 0; gx <= w; gx += 20) {
+        ctx.strokeStyle = gx % 80 === 0 ? 'rgba(148, 163, 184, 0.07)' : 'rgba(148, 163, 184, 0.03)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, h);
+        ctx.stroke();
+      }
+      for (let gy = 0; gy <= h; gy += 20) {
+        ctx.strokeStyle = gy % 80 === 0 ? 'rgba(148, 163, 184, 0.07)' : 'rgba(148, 163, 184, 0.03)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 입체감이 있는 산업용 배관 + 유체 흐름 표시
+    function drawIndustrialPipe(ctx, points, width, bodyColor, innerColor, flowColor, flowActive, speedScale = 1) {
+      if (points.length < 2) return;
+      ctx.save();
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'butt';
+
+      const trace = () => {
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+        for (let i = 1; i < points.length; i++) ctx.lineTo(points[i].x, points[i].y);
+      };
+
+      trace();
+      ctx.strokeStyle = '#090d16';
+      ctx.lineWidth = width + 3;
+      ctx.stroke();
+
+      trace();
+      ctx.strokeStyle = bodyColor;
+      ctx.lineWidth = width;
+      ctx.stroke();
+
+      trace();
+      ctx.strokeStyle = innerColor;
+      ctx.lineWidth = Math.max(2.5, width - 5.5);
+      ctx.stroke();
+
+      if (flowActive && flowColor) {
+        trace();
+        ctx.strokeStyle = flowColor;
+        ctx.lineWidth = Math.max(2, width - 7);
+        ctx.setLineDash([6, 7]);
+        ctx.lineDashOffset = -state.simClock * 42 * speedScale;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+    }
+
+    // 배관 플랜지(황동 연결 링)
+    function drawFlange(ctx, x, y, width, vertical = false) {
+      ctx.save();
+      const g = vertical
+        ? ctx.createLinearGradient(x - 3, y, x + 3, y)
+        : ctx.createLinearGradient(x, y - 3, x, y + 3);
+      g.addColorStop(0, '#92400e');
+      g.addColorStop(0.5, '#fbbf24');
+      g.addColorStop(1, '#78350f');
+      ctx.fillStyle = g;
+      ctx.strokeStyle = '#451a03';
+      ctx.lineWidth = 1;
+      if (vertical) {
+        ctx.beginPath();
+        ctx.roundRect(x - 3, y - width / 2, 6, width, 1.5);
+      } else {
+        ctx.beginPath();
+        ctx.roundRect(x - width / 2, y - 3, width, 6, 1.5);
+      }
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 개폐되는 황동 밸브 아이콘
+    function drawBrassValve(ctx, x, y, isOpen, label, labelY, labelColor, activeColor = '#38bdf8') {
+      ctx.save();
+      ctx.fillStyle = isOpen ? activeColor : '#ef4444';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(x, y, 8.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 밸브 핸들 (열림: 수평/45°, 닫힘: 수직 차단)
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(isOpen ? 0 : Math.PI / 2);
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-5, 0);
+      ctx.lineTo(5, 0);
+      ctx.stroke();
+      ctx.restore();
+
+      if (label) {
+        drawPillText(ctx, label, x, labelY, 9.5, labelColor, 'rgba(15, 23, 42, 0.92)', isOpen ? 'rgba(56, 189, 248, 0.45)' : 'rgba(248, 113, 113, 0.45)');
+      }
+      ctx.restore();
+    }
+
+    // 둥근 배지 라벨 헬퍼
+    function drawPillText(ctx, text, cx, cy, fontSize, textColor, bgColor, borderColor, padX = 7) {
+      ctx.save();
+      ctx.font = `bold ${fontSize}px Pretendard, sans-serif`;
+      const tw = ctx.measureText(text).width;
+      const bw = tw + padX * 2;
+      const bh = fontSize + 7;
+      ctx.fillStyle = bgColor;
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(cx - bw / 2, cy - bh / 2, bw, bh, bh / 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, cx, cy + 0.5);
+      ctx.restore();
+    }
+
+    // 벽돌 석조 질감 블록
+    function drawBrickBase(ctx, x, y, w, h, rows = 2) {
+      ctx.save();
+      ctx.fillStyle = '#33292a';
+      ctx.strokeStyle = '#1c1917';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      const rowH = h / rows;
+      ctx.strokeStyle = 'rgba(120, 113, 108, 0.38)';
+      ctx.lineWidth = 1;
+      for (let r = 0; r < rows; r++) {
+        const ry = y + r * rowH;
+        if (r > 0) {
+          ctx.beginPath();
+          ctx.moveTo(x + 2, ry);
+          ctx.lineTo(x + w - 2, ry);
+          ctx.stroke();
+        }
+        const offset = (r % 2) * 10;
+        for (let bx = x + 16 + offset; bx < x + w - 8; bx += 22) {
+          ctx.beginPath();
+          ctx.moveTo(bx, ry);
+          ctx.lineTo(bx, ry + rowH);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // 수직 온도계 게이지 (실린더 외벽 온도 시각화)
+    function drawThermometer(ctx, x, y, h, tempC, labelOverride = null) {
+      const ratio = Math.max(0, Math.min(1, (tempC - 30) / 70));
+      const r = Math.round(56 + ratio * (249 - 56));
+      const g = Math.round(189 + ratio * (115 - 189));
+      const b = Math.round(248 + ratio * (22 - 248));
+      const col = `rgb(${r}, ${g}, ${b})`;
+
+      ctx.save();
+      // 유리관
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(x, y, 7, h, 3.5);
+      ctx.fill();
+      ctx.stroke();
+
+      // 하단 수은구
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(x + 3.5, y + h + 2, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // 수은 기둥
+      const fillH = Math.max(4, ratio * (h - 6));
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.roundRect(x + 1.5, y + h - fillH, 4, fillH + 2, 2);
+      ctx.fill();
+
+      // 상·하 눈금선
+      ctx.strokeStyle = 'rgba(203, 213, 225, 0.55)';
+      ctx.lineWidth = 1;
+      for (let t = 0.25; t <= 0.75; t += 0.25) {
+        ctx.beginPath();
+        ctx.moveTo(x + 4.5, y + h * t);
+        ctx.lineTo(x + 7, y + h * t);
+        ctx.stroke();
+      }
+
+      if (labelOverride) {
+        drawPillText(ctx, labelOverride, x + 3.5, y - 11, 9.2, col, 'rgba(15, 23, 42, 0.92)', col);
+      }
+      ctx.restore();
+    }
+
+    // ------------------------------------------------------------------------
+    // 6. 2D 증기기관 시뮬레이션 캔버스 렌더러 (640 x 400 가상 좌표계)
+    // ------------------------------------------------------------------------
+    function renderSimCanvas() {
+      const rect = simCanvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      if (w <= 0 || h <= 0) return;
+
+      simCtx.clearRect(0, 0, w, h);
+      drawBlueprintBg(simCtx, w, h);
+
+      // 비율 유지 스케일링 (어떤 화면 비율에서도 그림 잘림 없음)
+      const VW = 640;
+      const VH = 400;
+      const scale = Math.min(w / VW, h / VH);
+      const offsetX = (w - VW * scale) / 2;
+      const offsetY = (h - VH * scale) / 2;
+
+      simCtx.save();
+      simCtx.translate(offsetX, offsetY);
+      simCtx.scale(scale, scale);
+
+      // 열손실 경고 팝업 제어 (뉴커먼 기관 전용, 와트 기관은 무조건 숨김)
+      const banner = document.getElementById('heat-loss-banner');
+      if (banner) {
+        if (state.mode === 'newcomen' && (state.newcomen.phase === 3 || state.newcomen.wallTemp < 70)) {
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      if (state.mode === 'newcomen') {
+        drawNewcomenEngine(simCtx, state.newcomen);
+      } else {
+        drawWattEngine(simCtx, state.watt);
+      }
+
+      simCtx.restore();
+    }
+
+    // 공통 보일러 · 화덕 · 수위 창 · 압력계 렌더링
+    function drawBoiler(ctx, x, y, w, h, pressureKpa = 101.3) {
+      const intensity = state.qInRate / 120;
+
+      // 화덕 석탄 붉은 화실 배경
+      ctx.fillStyle = '#1c110d';
+      ctx.beginPath();
+      ctx.roundRect(x + 8, y + h - 4, w - 16, 20, 4);
+      ctx.fill();
+
+      // 벽돌 화덕 좌우 받침
+      drawBrickBase(ctx, x - 4, y + h - 2, 16, 20, 2);
+      drawBrickBase(ctx, x + w - 12, y + h - 2, 16, 20, 2);
+
+      // 빛나는 석탄 숯덩이
+      const glow = ctx.createRadialGradient(x + w / 2, y + h + 12, 8, x + w / 2, y + h + 10, w * 0.45);
+      glow.addColorStop(0, `rgba(249, 115, 22, ${Math.min(0.75, 0.35 * intensity)})`);
+      glow.addColorStop(1, 'rgba(239, 68, 68, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(x, y + h - 14, w, 32);
+
+      // 다층 불꽃 애니메이션
+      for (let i = 0; i < 6; i++) {
+        const fx = x + 18 + i * ((w - 36) / 5);
+        const flicker = Math.sin(state.simClock * (9 + intensity * 3) + i * 1.6) * 3.2;
+        const fh = 9 + 4.5 * intensity + flicker;
+
+        ctx.fillStyle = '#ea580c';
+        ctx.beginPath();
+        ctx.moveTo(fx - 7, y + h + 15);
+        ctx.quadraticCurveTo(fx - 2, y + h + 15 - fh * 0.9, fx, y + h + 15 - fh - 5);
+        ctx.quadraticCurveTo(fx + 2, y + h + 15 - fh * 0.9, fx + 7, y + h + 15);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.moveTo(fx - 3.2, y + h + 15);
+        ctx.quadraticCurveTo(fx, y + h + 15 - fh * 0.72, fx + 3.2, y + h + 15);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 열 흐름 체크 시 불꽃 → 보일러 상향 물결 화살표
+      if (state.showHeatFlow) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(251, 146, 60, 0.9)';
+        ctx.fillStyle = 'rgba(251, 146, 60, 0.95)';
+        ctx.lineWidth = 1.7;
+        for (let i = 0; i < 3; i++) {
+          const ax = x + 28 + i * ((w - 56) / 2);
+          const shift = ((state.simClock * 24 * intensity + i * 4.5) % 9);
+          const ay = y + h + 5 - shift;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay + 5);
+          ctx.lineTo(ax, ay - 3);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(ax, ay - 6);
+          ctx.lineTo(ax - 3, ay - 1);
+          ctx.lineTo(ax + 3, ay - 1);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 보일러 돔 본체 (구리/강철 그라데이션)
+      const bGrad = ctx.createLinearGradient(x, y, x + w, y);
+      bGrad.addColorStop(0, '#1e293b');
+      bGrad.addColorStop(0.28, '#475569');
+      bGrad.addColorStop(0.55, '#64748b');
+      bGrad.addColorStop(0.82, '#334155');
+      bGrad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = bGrad;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, [18, 18, 4, 4]);
+      ctx.fill();
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      // 리벳 장식
+      ctx.fillStyle = '#cbd5e1';
+      for (let rx = x + 12; rx <= x + w - 12; rx += 16) {
+        ctx.beginPath();
+        ctx.arc(rx, y + h - 6, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 내부 끓는 물 단면 창
+      const winX = x + 10, winY = y + 20, winW = w - 20, winH = h - 30;
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.roundRect(winX, winY, winW, winH, 5);
+      ctx.fill();
+
+      const waterTop = winY + 10;
+      const wGrad = ctx.createLinearGradient(0, waterTop, 0, winY + winH);
+      wGrad.addColorStop(0, 'rgba(56, 189, 248, 0.58)');
+      wGrad.addColorStop(1, 'rgba(2, 132, 199, 0.85)');
+      ctx.fillStyle = wGrad;
+      ctx.beginPath();
+      ctx.moveTo(winX + 1, winY + winH - 1);
+      ctx.lineTo(winX + 1, waterTop);
+      for (let wx = winX + 1; wx <= winX + winW - 1; wx += 6) {
+        const wave = Math.sin(wx * 0.2 + state.simClock * 5.2 * intensity) * 1.6;
+        ctx.lineTo(wx, waterTop + wave);
+      }
+      ctx.lineTo(winX + winW - 1, winY + winH - 1);
+      ctx.closePath();
+      ctx.fill();
+
+      // 끓는 기포 상승 애니메이션
+      const bubbleCount = Math.round(5 + 5 * Math.min(1.4, intensity));
+      ctx.fillStyle = 'rgba(224, 242, 254, 0.78)';
+      for (let b = 0; b < bubbleCount; b++) {
+        const bt = (state.simClock * (0.9 + intensity * 0.45) + b * 0.31) % 1;
+        const bx = winX + 8 + ((b * 19) % (winW - 16)) + Math.sin(bt * 8 + b) * 2;
+        const by = winY + winH - 2 - bt * (winH - 12);
+        ctx.beginPath();
+        ctx.arc(bx, by, 1.3 + (1 - bt) * 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(winX, winY, winW, winH, 5);
+      ctx.stroke();
+
+      // 보일러 라벨
+      ctx.font = 'bold 10.5px Pretendard, sans-serif';
+      ctx.fillStyle = '#f8fafc';
+      ctx.textAlign = 'center';
+      ctx.fillText('보일러 · 화덕', x + w / 2, y + 13.5);
+      ctx.textAlign = 'left';
+
+      // 미니 황동 압력계 (보일러 오른쪽 어깨)
+      const gx = x + w - 8, gy = y + 6;
+      ctx.fillStyle = '#f8fafc';
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(gx, gy, 8.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      const pAngle = -Math.PI * 0.8 + Math.min(1, pressureKpa / 150) * Math.PI * 1.6;
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(gx, gy);
+      ctx.lineTo(gx + Math.cos(pAngle) * 5.8, gy + Math.sin(pAngle) * 5.8);
+      ctx.stroke();
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.arc(gx, gy, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 하단 Q_in 배지 (KaTeX 폰트 스타일)
+      ctx.save();
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+      ctx.strokeStyle = 'rgba(248, 113, 113, 0.5)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(x + w / 2 - 42, 368, 84, 20, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = 'bold 10px Pretendard, sans-serif';
+      ctx.fillStyle = '#fca5a5';
+      ctx.textAlign = 'left';
+      ctx.fillText('공급 열', x + w / 2 - 33, 381.5);
+      drawVarSub(ctx, 'Q', 'in', x + w / 2 + 8, 381.5, 11.5, '#fecaca', 'left');
+      ctx.restore();
+    }
+
+    // 실린더 내부 증기 입자 + 김 서림 배경
+    function drawSteamParticles(ctx, e, cylX, cylY, cylW, cylH, pistonBottomY, isHot) {
+      const top = pistonBottomY + 2;
+      const bottom = cylY + cylH - 2;
+      const roomH = Math.max(8, bottom - top);
+
+      // 온도 비례 내부 증기 안개 그라데이션
+      const steamGrad = ctx.createLinearGradient(0, top, 0, bottom);
+      if (isHot) {
+        steamGrad.addColorStop(0, 'rgba(254, 215, 170, 0.28)');
+        steamGrad.addColorStop(1, 'rgba(251, 146, 60, 0.14)');
+      } else {
+        steamGrad.addColorStop(0, 'rgba(186, 230, 253, 0.24)');
+        steamGrad.addColorStop(1, 'rgba(56, 189, 248, 0.16)');
+      }
+      ctx.fillStyle = steamGrad;
+      ctx.fillRect(cylX + 3, top, cylW - 6, roomH);
+
+      if (!state.showParticles) return;
+
+      ctx.save();
+      e.particles.forEach(p => {
+        const px = cylX + 7 + p.x * (cylW - 14);
+        const py = top + 3 + p.y * Math.max(4, roomH - 6);
+        ctx.fillStyle = isHot ? 'rgba(255, 247, 237, 0.85)' : 'rgba(186, 230, 253, 0.72)';
+        ctx.beginPath();
+        ctx.arc(px, py, p.size * 0.8, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    // 물결 모양 열손실 화살표 그리기 (뉴커먼 기관 전용)
+    function drawWavyArrow(ctx, startX, startY, dir, len, phase, alpha) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(248, 113, 113, ${alpha})`;
+      ctx.fillStyle = `rgba(248, 113, 113, ${alpha})`;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      const segs = 12;
+      for (let i = 0; i <= segs; i++) {
+        const t = i / segs;
+        const px = startX + dir * (t * len);
+        const py = startY + Math.sin(t * Math.PI * 3 - phase) * 3.4;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      const tipX = startX + dir * (len + 4);
+      const endY = startY + Math.sin(Math.PI * 3 - phase) * 3.4;
+      ctx.beginPath();
+      ctx.moveTo(tipX, endY);
+      ctx.lineTo(startX + dir * (len - 2), endY - 3.6);
+      ctx.lineTo(startX + dir * (len - 2), endY + 3.6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // ------------------------------------------------------------------------
+    // 6-A. 토머스 뉴커먼 대기압 기관 렌더링
+    // ------------------------------------------------------------------------
+    function drawNewcomenEngine(ctx, e) {
+      // 제목 배지
+      ctx.font = 'bold 13.5px Pretendard, sans-serif';
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText('뉴커먼 대기압 기관 (1712)', 16, 25);
+
+      // 기하 좌표
+      const cylCenterX = 165;
+      const cylX = 122, cylY = 142, cylW = 86, cylH = 118; // bottom = 260
+      const boilerX = 104, boilerY = 284, boilerW = 122, boilerH = 58; // bottom = 342
+      const fulcrumX = 328, fulcrumY = 86;
+      const halfBeam = 163; // 좌 165(실린더), 우 491(광산 펌프)
+      const swingMax = 28;  // ±28 px (56 px 스트로크)
+
+      const leftBeamY = fulcrumY + (0.5 - e.pistonPos) * (swingMax * 2);  // 58(상) ~ 114(하)
+      const rightBeamY = fulcrumY - (0.5 - e.pistonPos) * (swingMax * 2); // 114(하) ~ 58(상)
+      const beamAngle = Math.atan2(rightBeamY - leftBeamY, halfBeam * 2);
+
+      // 0) 지면 및 지하 갱도 단면도
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(10, 358, 424, 34);
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(10, 358);
+      ctx.lineTo(436, 358);
+      ctx.stroke();
+
+      // 우측 갱도 수직 구덩이 및 지하수
+      ctx.fillStyle = '#0c1220';
+      ctx.fillRect(436, 290, 114, 102);
+      ctx.fillStyle = 'rgba(2, 132, 199, 0.35)';
+      ctx.fillRect(436, 332, 114, 60);
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let wx = 436; wx <= 550; wx += 6) {
+        const wy = 332 + Math.sin(wx * 0.14 + state.simClock * 3) * 1.4;
+        if (wx === 436) ctx.moveTo(wx, wy);
+        else ctx.lineTo(wx, wy);
+      }
+      ctx.stroke();
+      // 갱도 목재 옹벽
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(434, 286, 6, 106);
+      ctx.fillRect(546, 286, 6, 106);
+      // 지표면 우측 지반 + 배수 수조
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(552, 358, 78, 34);
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(552, 358);
+      ctx.lineTo(630, 358);
+      ctx.stroke();
+
+      // 1) 보일러 → 실린더 증기 배관 및 밸브
+      const steamOpen = (e.phase === 0 || e.phase === 3);
+      drawIndustrialPipe(
+        ctx,
+        [{ x: cylCenterX, y: boilerY + 4 }, { x: cylCenterX, y: cylY + cylH }],
+        12,
+        steamOpen ? '#ea580c' : '#475569',
+        '#1e293b',
+        'rgba(254, 215, 170, 0.9)',
+        steamOpen,
+        1.1
+      );
+      drawFlange(ctx, cylCenterX, cylY + cylH + 1, 18, false);
+      drawBrassValve(ctx, cylCenterX, 272, steamOpen, null, 0, '#fdba74', '#f97316');
+
+      drawBoiler(ctx, boilerX, boilerY, boilerW, boilerH, e.pressure);
+
+      // 2) 좌측 상단 냉각수조 & 분사 배관
+      ctx.fillStyle = '#1e3a8a';
+      ctx.beginPath();
+      ctx.roundRect(14, 98, 46, 28, 4);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+      ctx.fillRect(16, 108, 42, 16);
+      ctx.strokeStyle = '#60a5fa';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(14, 98, 46, 28, 4);
+      ctx.stroke();
+      ctx.font = 'bold 9px Pretendard, sans-serif';
+      ctx.fillStyle = '#e0f2fe';
+      ctx.textAlign = 'center';
+      ctx.fillText('냉각수조', 37, 92);
+      ctx.textAlign = 'left';
+
+      const spraying = (e.phase === 1);
+      drawIndustrialPipe(
+        ctx,
+        [{ x: 24, y: 126 }, { x: 24, y: 244 }, { x: cylX + 2, y: 244 }],
+        7,
+        '#0369a1',
+        '#0c4a6e',
+        '#7dd3fc',
+        spraying,
+        1.6
+      );
+      drawBrassValve(ctx, 76, 244, spraying, spraying ? '직접 분사!' : null, 261, '#38bdf8', '#0ea5e9');
+
+      // 3) 실린더 외벽 온도 색상 (100°C 적주황 <-> 35°C 청색)
+      const ratio = Math.max(0, Math.min(1, (e.wallTemp - 35) / 65));
+      const wr = Math.round(59 + ratio * (239 - 59));
+      const wg = Math.round(130 + ratio * (84 - 130));
+      const wb = Math.round(246 + ratio * (68 - 246));
+      const wallColor = `rgb(${wr}, ${wg}, ${wb})`;
+
+      // 실린더 내부
+      ctx.fillStyle = '#0a0f1d';
+      ctx.fillRect(cylX, cylY, cylW, cylH);
+
+      const pistonH = 16;
+      const pistonTopY = leftBeamY + 98; // 156 (TDC) ~ 212 (BDC)
+      const pistonBottomY = pistonTopY + pistonH;
+
+      drawSteamParticles(ctx, e, cylX, cylY, cylW, cylH, pistonBottomY, e.temp > 60);
+
+      // 냉각수 원뿔 분사 미스트 (2단계)
+      if (spraying) {
+        ctx.save();
+        const jetGrad = ctx.createRadialGradient(cylX + 4, 244, 2, cylX + 48, 224, 62);
+        jetGrad.addColorStop(0, 'rgba(56, 189, 248, 0.72)');
+        jetGrad.addColorStop(1, 'rgba(56, 189, 248, 0.04)');
+        ctx.fillStyle = jetGrad;
+        ctx.beginPath();
+        ctx.moveTo(cylX + 2, 244);
+        ctx.lineTo(cylX + cylW - 6, Math.max(pistonBottomY + 2, 195));
+        ctx.lineTo(cylX + cylW - 4, 256);
+        ctx.closePath();
+        ctx.fill();
+
+        for (let i = 0; i < 16; i++) {
+          const dp = (state.simClock * 3.8 + i * 0.21) % 1;
+          const dx = cylX + 4 + dp * (cylW - 10);
+          const dy = 244 - Math.sin(dp * Math.PI) * (16 + (i % 4) * 12) + dp * 6;
+          ctx.fillStyle = `rgba(125, 211, 252, ${1 - dp * 0.45})`;
+          ctx.beginPath();
+          ctx.arc(dx, Math.max(pistonBottomY + 2, Math.min(256, dy)), 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 대기압 하강 화살표 (3단계)
+      if (e.phase === 2) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.92)';
+        ctx.fillStyle = 'rgba(125, 211, 252, 0.96)';
+        ctx.lineWidth = 2.2;
+        [-22, 0, 22].forEach(dx => {
+          const ax = cylCenterX + dx;
+          const ayTop = Math.max(cylY - 2, pistonTopY - 28);
+          const bob = (state.simClock * 20) % 6;
+          ctx.beginPath();
+          ctx.moveTo(ax, ayTop + bob * 0.4);
+          ctx.lineTo(ax, pistonTopY - 7);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(ax, pistonTopY - 3);
+          ctx.lineTo(ax - 3.8, pistonTopY - 10);
+          ctx.lineTo(ax + 3.8, pistonTopY - 10);
+          ctx.closePath();
+          ctx.fill();
+        });
+        // 대기압 P_atm 미니 배지
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(cylCenterX - 33, cylY - 24, 66, 17, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = 'bold 9.5px Pretendard, sans-serif';
+        ctx.fillStyle = '#7dd3fc';
+        ctx.fillText('대기압', cylCenterX - 27, cylY - 12.2);
+        drawVarSub(ctx, 'P', 'atm', cylCenterX + 4, cylY - 12.2, 10, '#bae6fd', 'left');
+        ctx.restore();
+      }
+
+      // 피스톤 헤드 (가죽 패킹 + 금속 광택 + 물 실링 얇은 층)
+      const pGrad = ctx.createLinearGradient(cylX + 3, pistonTopY, cylX + cylW - 3, pistonTopY);
+      pGrad.addColorStop(0, '#64748b');
+      pGrad.addColorStop(0.5, '#f1f5f9');
+      pGrad.addColorStop(1, '#64748b');
+      ctx.fillStyle = pGrad;
+      ctx.beginPath();
+      ctx.roundRect(cylX + 3, pistonTopY, cylW - 6, pistonH, 3);
+      ctx.fill();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      // 피스톤 상단 물 밀봉(Water Seal)
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+      ctx.fillRect(cylX + 4, pistonTopY - 2.5, cylW - 8, 2.5);
+
+      // 실린더 두꺼운 주철 외벽 & 상단 개방 플랜지 립
+      ctx.strokeStyle = wallColor;
+      ctx.lineWidth = 6.5;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cylX, cylY);
+      ctx.lineTo(cylX, cylY + cylH);
+      ctx.lineTo(cylX + cylW, cylY + cylH);
+      ctx.lineTo(cylX + cylW, cylY);
+      ctx.stroke();
+      // 상단 좌우 개방 립
+      ctx.fillStyle = wallColor;
+      ctx.fillRect(cylX - 6, cylY - 2, 10, 5);
+      ctx.fillRect(cylX + cylW - 4, cylY - 2, 10, 5);
+
+      // 실린더 벽면 수직 온도계
+      drawThermometer(ctx, cylX + cylW + 7, cylY + 12, 92, e.wallTemp, `${Math.round(e.wallTemp)}°C`);
+
+      // 4) 실린더 외벽 열손실(Q_loss) 물결 화살표 & KaTeX 수식 배지
+      if (state.showHeatFlow || e.phase === 1 || e.phase === 3 || e.wallTemp < 85) {
+        const strong = (e.phase === 3 || e.wallTemp < 75) ? 1.0 : 0.62;
+        const wp = state.simClock * 6.5;
+
+        [170, 194, 218].forEach((wy, idx) => {
+          drawWavyArrow(ctx, cylX - 6, wy, -1, 20, wp + idx * 1.1, strong);
+          drawWavyArrow(ctx, cylX + cylW + 19, wy, 1, 18, wp + idx * 1.1, strong);
+        });
+
+        // 좌측 Q_loss 배지
+        ctx.save();
+        ctx.fillStyle = 'rgba(69, 10, 10, 0.88)';
+        ctx.strokeStyle = 'rgba(248, 113, 113, 0.6)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(36, 175, 50, 38, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = 'bold 9.5px Pretendard, sans-serif';
+        ctx.fillStyle = '#fecaca';
+        ctx.textAlign = 'center';
+        ctx.fillText('열손실', 61, 190);
+        drawVarSub(ctx, 'Q', 'loss', 61, 206, 12.5, '#fca5a5', 'center');
+        ctx.restore();
+
+        // 우측 Q_loss 배지 (A프레임과 충분한 여백 확보)
+        ctx.save();
+        ctx.fillStyle = 'rgba(69, 10, 10, 0.88)';
+        ctx.strokeStyle = 'rgba(248, 113, 113, 0.6)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(253, 175, 50, 38, 8);
+        ctx.fill();
+        ctx.stroke();
+        drawVarSub(ctx, 'Q', 'loss', 278, 192, 12, '#fca5a5', 'center');
+        ctx.font = 'bold 9.5px Pretendard, sans-serif';
+        ctx.fillStyle = '#fecaca';
+        ctx.textAlign = 'center';
+        ctx.fillText('방출', 278, 206);
+        ctx.restore();
+      }
+
+      // 5) 중후한 목재/석조 A-프레임 기둥
+      drawBrickBase(ctx, fulcrumX - 30, 344, 60, 16, 1);
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(fulcrumX - 24, 344);
+      ctx.lineTo(fulcrumX - 6, fulcrumY);
+      ctx.lineTo(fulcrumX + 6, fulcrumY);
+      ctx.lineTo(fulcrumX + 24, 344);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 피스톤 수직 체인 로드
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(cylCenterX, leftBeamY);
+      ctx.lineTo(cylCenterX, pistonTopY);
+      ctx.stroke();
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(cylCenterX, leftBeamY + 4);
+      ctx.lineTo(cylCenterX, pistonTopY - 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 6) 우측 광산 배수 펌프 + 체크 밸브 + 목재 배수홈
+      const pumpCenterX = 491;
+      const pumpX = 463, pumpY = 188, pumpW = 56, pumpH = 152; // bottom 340
+      const pumpPistonY = rightBeamY + 188; // 246 (상사점) ~ 302 (하사점)
+
+      // 배수홈(목재 수로)
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(pumpX + pumpW - 2, pumpY + 14, 36, 16);
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pumpX + pumpW - 2, pumpY + 14);
+      ctx.lineTo(pumpX + pumpW + 34, pumpY + 14);
+      ctx.moveTo(pumpX + pumpW - 2, pumpY + 30);
+      ctx.lineTo(pumpX + pumpW + 34, pumpY + 30);
+      ctx.stroke();
+
+      // 펌프 배수 수조 (지표면)
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.35)';
+      ctx.fillRect(560, 344, 64, 14);
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(560, 342, 64, 16);
+
+      // 펌프 내부 수위 (3단계 파워 스트로크에서 물기둥 상승 및 토출)
+      const waterLevel = e.phase === 2
+        ? pumpY + 14 + (1 - e.progress) * 20
+        : Math.max(pumpY + 26, pumpPistonY - 6);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.5)';
+      ctx.fillRect(pumpX + 3, waterLevel, pumpW - 6, pumpY + pumpH - waterLevel - 2);
+      ctx.fillStyle = 'rgba(2, 132, 199, 0.42)';
+      ctx.fillRect(pumpX + 3, pumpPistonY + 10, pumpW - 6, pumpY + pumpH - (pumpPistonY + 10) - 2);
+
+      // 펌프 로드 & 피스톤 플런저
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(pumpCenterX, rightBeamY);
+      ctx.lineTo(pumpCenterX, pumpPistonY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(pumpX + 4, pumpPistonY, pumpW - 8, 12);
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(pumpX + 4, pumpPistonY, pumpW - 8, 12);
+
+      // 하부 흡입 체크 밸브 (3단계에 열려 물 흡입)
+      ctx.fillStyle = e.phase === 2 ? '#34d399' : '#f59e0b';
+      ctx.fillRect(pumpCenterX - 9, pumpY + pumpH - 5, 18, 5);
+
+      // 펌프 외벽
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(pumpX, pumpY, pumpW, pumpH);
+
+      // 배수 수류 애니메이션
+      const gushing = (e.phase === 2) || (e.phase === 3 && e.progress < 0.25);
+      if (gushing) {
+        ctx.save();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 5.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(pumpX + pumpW + 32, pumpY + 22);
+        ctx.quadraticCurveTo(pumpX + pumpW + 64, pumpY + 24, 594, 344);
+        ctx.stroke();
+
+        e.waterDrops.forEach((d, idx) => {
+          const t = d.t;
+          const bx = pumpX + pumpW + 32 + t * 43 + (idx % 3 - 1) * 4;
+          const by = pumpY + 22 + t * t * 134;
+          ctx.fillStyle = `rgba(186, 230, 253, ${1 - t * 0.5})`;
+          ctx.beginPath();
+          ctx.arc(bx, by, 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        drawPillText(ctx, '배수 수류!', 582, 186, 10, '#38bdf8', 'rgba(15, 23, 42, 0.92)', 'rgba(56, 189, 248, 0.55)');
+        ctx.restore();
+      }
+
+      drawPillText(ctx, '광산 배수 펌프', pumpCenterX, 378, 10, '#7dd3fc', 'rgba(15, 23, 42, 0.9)', 'rgba(56, 189, 248, 0.4)');
+
+      // 7) 오크 목재 로킹 빔 + 아치형 헤드(Horsehead) + 받침점
+      ctx.save();
+      ctx.translate(fulcrumX, fulcrumY);
+      ctx.rotate(beamAngle);
+      const beamGrad = ctx.createLinearGradient(0, -10, 0, 10);
+      beamGrad.addColorStop(0, '#b45309');
+      beamGrad.addColorStop(0.5, '#92400e');
+      beamGrad.addColorStop(1, '#451a03');
+      ctx.fillStyle = beamGrad;
+      ctx.strokeStyle = '#451a03';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(-halfBeam - 4, -8, halfBeam * 2 + 8, 16, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      // 철제 보강 띠
+      ctx.fillStyle = '#334155';
+      [-100, -48, 48, 100].forEach(bx => ctx.fillRect(bx, -9, 5, 18));
+
+      // 양끝 아치 섹터
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(-halfBeam + 12, 0, 15, Math.PI * 0.72, Math.PI * 1.28);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(halfBeam - 12, 0, 15, -Math.PI * 0.28, Math.PI * 0.28);
+      ctx.stroke();
+      ctx.restore();
+
+      // 황동 받침점 핀
+      ctx.fillStyle = '#fbbf24';
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(fulcrumX, fulcrumY, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // ------------------------------------------------------------------------
+    // 6-B. 제임스 와트 분리 응축기 증기기관 렌더링
+    // ------------------------------------------------------------------------
+    function drawWattEngine(ctx, e) {
+      // 제목 배지
+      ctx.font = 'bold 13.5px Pretendard, sans-serif';
+      ctx.fillStyle = '#34d399';
+      ctx.fillText('와트 분리 응축기 기관', 16, 25);
+
+      // 기하 좌표
+      const cylCenterX = 177;
+      const cylX = 134, cylY = 142, cylW = 86, cylH = 118; // bottom 260
+      const jX = 118, jY = 128, jW = 118, jH = 146;        // 이중벽 증기 재킷
+      const boilerX = 116, boilerY = 286, boilerW = 122, boilerH = 56;
+      const fulcrumX = 340, fulcrumY = 82;
+      const halfBeam = 163; // 좌 177(실린더), 우 503(플라이휠)
+      const swingMax = 28;
+      const leftBeamY = fulcrumY + (0.5 - e.pistonPos) * (swingMax * 2);  // 54(상) ~ 110(하)
+      const rightBeamY = fulcrumY - (0.5 - e.pistonPos) * (swingMax * 2); // 110(하) ~ 54(상)
+      const beamAngle = Math.atan2(rightBeamY - leftBeamY, halfBeam * 2);
+
+      // 0) 지면 슬래브
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(10, 358, 620, 34);
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(10, 358);
+      ctx.lineTo(630, 358);
+      ctx.stroke();
+
+      // 1) 보일러 → 실린더 증기 배관 & 밸브
+      const inletOpen = (e.phase === 0);
+      drawIndustrialPipe(
+        ctx,
+        [{ x: cylCenterX, y: boilerY + 4 }, { x: cylCenterX, y: cylY + cylH }],
+        12,
+        '#ea580c',
+        '#1e293b',
+        'rgba(254, 215, 170, 0.92)',
+        inletOpen,
+        1.15
+      );
+      // 보일러 → 증기 재킷 전용 분기 배관
+      drawIndustrialPipe(
+        ctx,
+        [{ x: cylCenterX - 6, y: 280 }, { x: jX + 8, y: 280 }, { x: jX + 8, y: jY + jH - 4 }],
+        6,
+        '#c2410c',
+        '#431407',
+        '#fdba74',
+        true,
+        0.55
+      );
+
+      drawBoiler(ctx, boilerX, boilerY, boilerW, boilerH, e.pressure);
+
+      // 2) 이중벽 증기 재킷 (Steam Jacket) 챔버
+      const jGrad = ctx.createLinearGradient(jX, jY, jX + jW, jY);
+      jGrad.addColorStop(0, 'rgba(234, 88, 12, 0.5)');
+      jGrad.addColorStop(0.14, 'rgba(251, 146, 60, 0.22)');
+      jGrad.addColorStop(0.86, 'rgba(251, 146, 60, 0.22)');
+      jGrad.addColorStop(1, 'rgba(234, 88, 12, 0.5)');
+      ctx.fillStyle = jGrad;
+      ctx.beginPath();
+      ctx.roundRect(jX, jY, jW, jH, 9);
+      ctx.fill();
+
+      // 재킷 외벽 단열 해칭 띠
+      ctx.save();
+      ctx.strokeStyle = '#ea580c';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(jX, jY, jW, jH, 9);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(253, 186, 116, 0.55)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.roundRect(jX + 5, jY + 5, jW - 10, jH - 10, 6);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 재킷 내부 보온 증기 순환 입자
+      for (let i = 0; i < 5; i++) {
+        const jy = jY + 20 + i * 26 + Math.sin(state.simClock * 3 + i) * 3;
+        ctx.fillStyle = 'rgba(254, 215, 170, 0.72)';
+        ctx.beginPath();
+        ctx.arc(jX + 8, jy, 2.2, 0, Math.PI * 2);
+        ctx.arc(jX + jW - 8, jy, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // 증기 재킷 주석 카드 (좌측 여백에 괄호 줄바꿈 배치 - 그림 간섭 0)
+      ctx.save();
+      ctx.strokeStyle = '#fb923c';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(100, 194);
+      ctx.lineTo(jX - 1, 194);
+      ctx.stroke();
+      ctx.fillStyle = '#fb923c';
+      ctx.beginPath();
+      ctx.arc(jX - 1, 194, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+      ctx.strokeStyle = 'rgba(251, 146, 60, 0.48)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(10, 158, 90, 72, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 11px Pretendard, sans-serif';
+      ctx.fillStyle = '#fb923c';
+      ctx.fillText('증기 재킷', 55, 175);
+      ctx.font = '10px Pretendard, sans-serif';
+      ctx.fillStyle = '#fdba74';
+      ctx.fillText('(보온 덮개)', 55, 189);
+      ctx.font = '9.2px Pretendard, sans-serif';
+      ctx.fillStyle = '#fed7aa';
+      ctx.fillText('(항시 100°C 유지,', 55, 207);
+      ctx.fillText('열손실 방지)', 55, 220);
+      ctx.restore();
+
+      // 3) 실린더 본체 (항시 100°C 고온 유지)
+      ctx.fillStyle = '#090f1e';
+      ctx.fillRect(cylX, cylY, cylW, cylH);
+
+      const pistonH = 16;
+      const pistonTopY = leftBeamY + 102; // 156 (TDC) ~ 212 (BDC)
+      const pistonBottomY = pistonTopY + pistonH;
+
+      drawSteamParticles(ctx, e, cylX, cylY, cylW, cylH, pistonBottomY, true);
+
+      // 금속 광택 피스톤
+      const pGrad = ctx.createLinearGradient(cylX + 3, pistonTopY, cylX + cylW - 3, pistonTopY);
+      pGrad.addColorStop(0, '#64748b');
+      pGrad.addColorStop(0.5, '#f1f5f9');
+      pGrad.addColorStop(1, '#64748b');
+      ctx.fillStyle = pGrad;
+      ctx.beginPath();
+      ctx.roundRect(cylX + 3, pistonTopY, cylW - 6, pistonH, 3);
+      ctx.fill();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // 실린더 밀폐 내벽
+      ctx.strokeStyle = '#f97316';
+      ctx.lineWidth = 4.5;
+      ctx.strokeRect(cylX, cylY, cylW, cylH);
+
+      // 상단 밀폐 패킹(Stuffing Box)
+      ctx.fillStyle = '#d97706';
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(cylCenterX - 11, jY - 5, 22, 19, 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 항온 100°C 수직 온도계 (배기관 위쪽 배치)
+      drawThermometer(ctx, jX + jW + 6, jY + 8, 80, 100, null);
+      drawPillText(ctx, '항시 100°C', 284, 152, 9.5, '#fb923c', 'rgba(15, 23, 42, 0.92)', 'rgba(251, 146, 60, 0.5)');
+      ctx.strokeStyle = 'rgba(251, 146, 60, 0.5)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(jX + jW + 14, 152);
+      ctx.lineTo(255, 152);
+      ctx.stroke();
+
+      // 4) 분리 응축기 (Separate Condenser) & 냉각수조
+      const tankX = 284, tankY = 264, tankW = 112, tankH = 82;
+      const condX = 307, condY = 280, condW = 66, condH = 54;
+      const condCenterX = 340;
+      const valveOpen = (e.phase === 1 || e.phase === 2);
+
+      // 실린더 → 독립 응축기 배기관 + 황동 플랜지
+      drawIndustrialPipe(
+        ctx,
+        [{ x: cylX + cylW, y: 242 }, { x: condCenterX, y: 242 }, { x: condCenterX, y: condY + 2 }],
+        10,
+        valveOpen ? '#0284c7' : '#475569',
+        '#0f172a',
+        '#7dd3fc',
+        valveOpen,
+        1.4
+      );
+      drawFlange(ctx, jX + jW, 242, 16, true);
+      drawBrassValve(ctx, 268, 242, valveOpen, valveOpen ? '밸브 열림' : '밸브 닫힘', 224, valveOpen ? '#7dd3fc' : '#fca5a5', '#0ea5e9');
+
+      // 5) 빔 지지 기둥 (응축기 뒤쪽)
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(fulcrumX - 20, tankY);
+      ctx.lineTo(fulcrumX - 6, fulcrumY);
+      ctx.lineTo(fulcrumX + 6, fulcrumY);
+      ctx.lineTo(fulcrumX + 20, tankY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 응축기 기초 받침대
+      drawBrickBase(ctx, tankX - 4, 346, tankW + 8, 12, 1);
+
+      // 냉각수조 본체
+      const tGrad = ctx.createLinearGradient(0, tankY, 0, tankY + tankH);
+      tGrad.addColorStop(0, 'rgba(30, 64, 175, 0.72)');
+      tGrad.addColorStop(1, 'rgba(23, 37, 84, 0.92)');
+      ctx.fillStyle = tGrad;
+      ctx.beginPath();
+      ctx.roundRect(tankX, tankY, tankW, tankH, 6);
+      ctx.fill();
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 수조 수면 잔물결
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.5)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let wx = tankX + 4; wx <= tankX + tankW - 4; wx += 6) {
+        const wy = tankY + 8 + Math.sin(wx * 0.25 + state.simClock * 3) * 1.1;
+        if (wx === tankX + 4) ctx.moveTo(wx, wy);
+        else ctx.lineTo(wx, wy);
+      }
+      ctx.stroke();
+
+      // 내부 응축 챔버 및 냉각 코일 핀
+      ctx.fillStyle = '#090f1e';
+      ctx.fillRect(condX, condY, condW, condH);
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(condX, condY, condW, condH);
+      // 냉각 핀
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+      ctx.lineWidth = 1.4;
+      [294, 308, 322].forEach(fy => {
+        ctx.beginPath();
+        ctx.moveTo(condX - 6, fy);
+        ctx.lineTo(condX, fy);
+        ctx.moveTo(condX + condW, fy);
+        ctx.lineTo(condX + condW + 6, fy);
+        ctx.stroke();
+      });
+
+      // 응축수 물웅덩이 & 물방울 입자
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.45)';
+      ctx.fillRect(condX + 2, condY + condH - 9, condW - 4, 7);
+      if (state.showParticles) {
+        ctx.fillStyle = valveOpen ? 'rgba(56, 189, 248, 0.92)' : 'rgba(125, 211, 252, 0.48)';
+        e.condParticles.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(condX + 6 + p.x * (condW - 12), condY + 6 + p.y * (condH - 18), 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      drawPillText(ctx, '독립 응축기 (냉각수조 분리)', condCenterX, 378, 9.8, '#7dd3fc', 'rgba(15, 23, 42, 0.9)', 'rgba(56, 189, 248, 0.42)');
+
+      // 6) 피스톤 로드 (실린더 → 빔 좌측 끝)
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(cylCenterX, leftBeamY);
+      ctx.lineTo(cylCenterX, pistonTopY);
+      ctx.stroke();
+
+      // 7) 회전 플라이휠 (동력 전달) & 바닥 받침대
+      const fwX = 503, fwY = 260, fwR = 56, crankR = 28;
+      const crankX = fwX + Math.cos(e.flywheelAngle) * crankR;
+      const crankY = fwY + Math.sin(e.flywheelAngle) * crankR;
+
+      // 플라이휠 베어링 받침대
+      drawBrickBase(ctx, fwX - 38, 344, 76, 16, 1);
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(fwX - 24, 344);
+      ctx.lineTo(fwX - 8, fwY);
+      ctx.lineTo(fwX + 8, fwY);
+      ctx.lineTo(fwX + 24, 344);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 외곽 회전 방향 가이드 화살표 (시계 방향)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.42)';
+      ctx.fillStyle = 'rgba(52, 211, 153, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(fwX, fwY, fwR + 13, -0.55, 0.35);
+      ctx.stroke();
+      const atx = fwX + Math.cos(0.35) * (fwR + 13);
+      const aty = fwY + Math.sin(0.35) * (fwR + 13);
+      ctx.beginPath();
+      ctx.moveTo(atx, aty + 5);
+      ctx.lineTo(atx - 5, aty - 3);
+      ctx.lineTo(atx + 4, aty - 3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // 플라이휠 본체
+      ctx.save();
+      ctx.strokeStyle = '#065f46';
+      ctx.lineWidth = 12;
+      ctx.beginPath();
+      ctx.arc(fwX, fwY, fwR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.arc(fwX, fwY, fwR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#6ee7b7';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(fwX, fwY, fwR + 5.5, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 바퀴 살(Spokes)
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 4.2;
+      for (let i = 0; i < 6; i++) {
+        const a = e.flywheelAngle + (i * Math.PI) / 3;
+        ctx.beginPath();
+        ctx.moveTo(fwX, fwY);
+        ctx.lineTo(fwX + Math.cos(a) * (fwR - 2), fwY + Math.sin(a) * (fwR - 2));
+        ctx.stroke();
+      }
+
+      // 중심 허브
+      ctx.fillStyle = '#064e3b';
+      ctx.beginPath();
+      ctx.arc(fwX, fwY, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#6ee7b7';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      // 연결 로드 (우측 빔 끝 → 크랭크 핀)
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(fwX, rightBeamY);
+      ctx.lineTo(crankX, crankY);
+      ctx.stroke();
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(fwX, rightBeamY);
+      ctx.lineTo(crankX, crankY);
+      ctx.stroke();
+
+      // 크랭크 핀
+      ctx.fillStyle = '#fbbf24';
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(crankX, crankY, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 회전 플라이휠 라벨 (회전 바퀴 위쪽 배치 유지, 연결 로드 위 불투명 배지)
+      drawPillText(ctx, '회전 플라이휠 (동력 전달)', fwX, fwY - fwR - 25, 10.5, '#34d399', 'rgba(15, 23, 42, 0.95)', 'rgba(52, 211, 153, 0.6)', 10);
+
+      // 8) 주철 와트 로킹 빔(Beam)
+      ctx.save();
+      ctx.translate(fulcrumX, fulcrumY);
+      ctx.rotate(beamAngle);
+      const bGrad = ctx.createLinearGradient(0, -10, 0, 10);
+      bGrad.addColorStop(0, '#64748b');
+      bGrad.addColorStop(0.5, '#334155');
+      bGrad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = bGrad;
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(-halfBeam - 6, -8, halfBeam * 2 + 12, 16, 6);
+      ctx.fill();
+      ctx.stroke();
+      // 양끝 베어링 핀
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(-halfBeam, 0, 4, 0, Math.PI * 2);
+      ctx.arc(halfBeam, 0, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 받침점 황동 핀
+      ctx.fillStyle = '#fbbf24';
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(fulcrumX, fulcrumY, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // ------------------------------------------------------------------------
+    // 7. 실시간 P-V 그래프 렌더러 (단계 코너 배지 + 진행 방향 화살표 추가)
+    // ------------------------------------------------------------------------
+    function renderPVCanvas() {
+      const rect = pvCanvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      if (w <= 0 || h <= 0) return;
+
+      pvCtx.clearRect(0, 0, w, h);
+
+      const m = { top: 28, right: 20, bottom: 38, left: 52 };
+      const gw = w - m.left - m.right;
+      const gh = h - m.top - m.bottom;
+
+      const vMinAxis = 0.005, vMaxAxis = 0.056;
+      const pMinAxis = 0, pMaxAxis = 150;
+
+      const toX = v => m.left + ((v - vMinAxis) / (vMaxAxis - vMinAxis)) * gw;
+      const toY = p => h - m.bottom - ((p - pMinAxis) / (pMaxAxis - pMinAxis)) * gh;
+
+      // 배경 격자 및 눈금 값
+      pvCtx.font = '10px "Pretendard", sans-serif';
+      pvCtx.strokeStyle = '#1e293b';
+      pvCtx.lineWidth = 1;
+
+      [0, 50, 100, 150].forEach(pTick => {
+        const y = toY(pTick);
+        pvCtx.beginPath();
+        pvCtx.moveTo(m.left, y);
+        pvCtx.lineTo(w - m.right, y);
+        pvCtx.stroke();
+
+        pvCtx.fillStyle = '#64748b';
+        pvCtx.textAlign = 'right';
+        pvCtx.textBaseline = 'middle';
+        pvCtx.fillText(`${pTick}`, m.left - 7, y);
+      });
+
+      [0.01, 0.03, 0.05].forEach(vTick => {
+        const x = toX(vTick);
+        pvCtx.beginPath();
+        pvCtx.moveTo(x, m.top);
+        pvCtx.lineTo(x, h - m.bottom);
+        pvCtx.stroke();
+
+        pvCtx.fillStyle = '#64748b';
+        pvCtx.textAlign = 'center';
+        pvCtx.textBaseline = 'top';
+        pvCtx.fillText(vTick.toFixed(2), x, h - m.bottom + 6);
+      });
+
+      // 대기압 기준선 (P_atm = 101.3 kPa)
+      pvCtx.save();
+      pvCtx.strokeStyle = 'rgba(251, 191, 36, 0.65)';
+      pvCtx.lineWidth = 1.3;
+      pvCtx.setLineDash([5, 4]);
+      const yAtm = toY(P_ATM);
+      pvCtx.beginPath();
+      pvCtx.moveTo(m.left, yAtm);
+      pvCtx.lineTo(w - m.right, yAtm);
+      pvCtx.stroke();
+      pvCtx.setLineDash([]);
+      pvCtx.fillStyle = '#fbbf24';
+      pvCtx.textAlign = 'right';
+      pvCtx.textBaseline = 'bottom';
+      pvCtx.font = 'bold 9.5px "Pretendard", sans-serif';
+      pvCtx.fillText('101.3', w - m.right - 2, yAtm - 2);
+      pvCtx.restore();
+
+      // 좌표축 실선
+      pvCtx.strokeStyle = '#64748b';
+      pvCtx.lineWidth = 1.8;
+      pvCtx.beginPath();
+      pvCtx.moveTo(m.left, m.top);
+      pvCtx.lineTo(m.left, h - m.bottom);
+      pvCtx.lineTo(w - m.right, h - m.bottom);
+      pvCtx.stroke();
+
+      // 축 제목 (KaTeX 수학 이탤릭 스타일)
+      pvCtx.textAlign = 'left';
+      pvCtx.textBaseline = 'alphabetic';
+      pvCtx.fillStyle = '#cbd5e1';
+      pvCtx.font = 'italic 12px "KaTeX_Math", "Times New Roman", serif';
+      pvCtx.fillText('P', m.left - 4, m.top - 10);
+      pvCtx.font = '10px "Pretendard", sans-serif';
+      pvCtx.fillStyle = '#94a3b8';
+      pvCtx.fillText('(kPa)', m.left + 8, m.top - 10);
+
+      pvCtx.font = 'italic 12px "KaTeX_Math", "Times New Roman", serif';
+      pvCtx.fillStyle = '#cbd5e1';
+      pvCtx.fillText('V', w - m.right - 34, h - m.bottom + 29);
+      pvCtx.font = '10px "Pretendard", sans-serif';
+      pvCtx.fillStyle = '#94a3b8';
+      pvCtx.fillText('(m³)', w - m.right - 22, h - m.bottom + 29);
+
+      // 현재 기관 P-V 데이터
+      const e = state[state.mode];
+      const sp = SPEC[state.mode];
+      const strokeCol = state.mode === 'newcomen' ? '#38bdf8' : '#34d399';
+      const fillCol = state.mode === 'newcomen' ? 'rgba(56, 189, 248, 0.17)' : 'rgba(52, 211, 153, 0.22)';
+
+      // 1) 1사이클 전체 닫힌 경로 및 면적 채우기
+      if (e.completedCyclePV.length > 2) {
+        pvCtx.beginPath();
+        pvCtx.moveTo(toX(e.completedCyclePV[0].v), toY(e.completedCyclePV[0].p));
+        for (let i = 1; i < e.completedCyclePV.length; i++) {
+          pvCtx.lineTo(toX(e.completedCyclePV[i].v), toY(e.completedCyclePV[i].p));
+        }
+        pvCtx.closePath();
+        pvCtx.fillStyle = fillCol;
+        pvCtx.fill();
+
+        pvCtx.strokeStyle = strokeCol;
+        pvCtx.lineWidth = 2;
+        pvCtx.stroke();
+      }
+
+      // 사이클 변 진행 방향 화살촉
+      const midV = (V_MIN + V_MAX) / 2;
+      const midP = (sp.pHigh + sp.pLow) / 2;
+      const drawTinyArrow = (ax, ay, angle) => {
+        pvCtx.save();
+        pvCtx.translate(ax, ay);
+        pvCtx.rotate(angle);
+        pvCtx.fillStyle = strokeCol;
+        pvCtx.beginPath();
+        pvCtx.moveTo(5, 0);
+        pvCtx.lineTo(-4, -3.5);
+        pvCtx.lineTo(-4, 3.5);
+        pvCtx.closePath();
+        pvCtx.fill();
+        pvCtx.restore();
+      };
+      drawTinyArrow(toX(midV), toY(sp.pHigh), 0);
+      drawTinyArrow(toX(V_MAX), toY(midP), Math.PI / 2);
+      drawTinyArrow(toX(midV), toY(sp.pLow), Math.PI);
+      drawTinyArrow(toX(V_MIN), toY(midP), -Math.PI / 2);
+
+      // 4개 단계 코너 번호 (현재 단계 강조)
+      const corners = [
+        { idx: 0, label: '1', x: toX(V_MIN) - 10, y: toY(sp.pHigh) - 9 },
+        { idx: 1, label: '2', x: toX(V_MAX) + 10, y: toY(sp.pHigh) - 9 },
+        { idx: 2, label: '3', x: toX(V_MAX) + 10, y: toY(sp.pLow) + 11 },
+        { idx: 3, label: '4', x: toX(V_MIN) - 10, y: toY(sp.pLow) + 11 }
+      ];
+      corners.forEach(c => {
+        const active = (e.phase === c.idx);
+        pvCtx.save();
+        pvCtx.fillStyle = active ? strokeCol : '#1e293b';
+        pvCtx.strokeStyle = active ? '#ffffff' : strokeCol;
+        pvCtx.lineWidth = active ? 1.5 : 1;
+        pvCtx.beginPath();
+        pvCtx.arc(c.x, c.y, 7.5, 0, Math.PI * 2);
+        pvCtx.fill();
+        pvCtx.stroke();
+        pvCtx.fillStyle = active ? '#020617' : '#cbd5e1';
+        pvCtx.font = 'bold 9.5px "Pretendard", sans-serif';
+        pvCtx.textAlign = 'center';
+        pvCtx.textBaseline = 'middle';
+        pvCtx.fillText(c.label, c.x, c.y + 0.5);
+        pvCtx.restore();
+      });
+
+      // 내부 면적(한 일 W) 중앙 표기
+      const midX = toX(midV);
+      const midY = toY(midP);
+      pvCtx.save();
+      pvCtx.textAlign = 'center';
+      pvCtx.textBaseline = 'middle';
+      pvCtx.font = 'italic bold 12.5px "KaTeX_Math", "Times New Roman", serif';
+      pvCtx.fillStyle = state.mode === 'newcomen' ? '#7dd3fc' : '#6ee7b7';
+      pvCtx.fillText('W', midX - 25, midY);
+      pvCtx.font = 'bold 11.5px "Pretendard", sans-serif';
+      pvCtx.fillText(`= ${sp.workCycle.toFixed(1)} kJ`, midX + 8, midY);
+      pvCtx.restore();
+
+      // 2) 현재 1사이클 진행 궤적 (지워지지 않고 1사이클 동안 연속 유지)
+      if (e.currentCyclePV.length > 1) {
+        pvCtx.save();
+        pvCtx.beginPath();
+        pvCtx.moveTo(toX(e.currentCyclePV[0].v), toY(e.currentCyclePV[0].p));
+        for (let i = 1; i < e.currentCyclePV.length; i++) {
+          pvCtx.lineTo(toX(e.currentCyclePV[i].v), toY(e.currentCyclePV[i].p));
+        }
+        pvCtx.strokeStyle = '#ffffff';
+        pvCtx.lineWidth = 3;
+        pvCtx.lineJoin = 'round';
+        pvCtx.stroke();
+        pvCtx.restore();
+      }
+
+      // 3) 현재 상태 점 (White Dot + 글로우)
+      const cx = toX(e.volume);
+      const cy = toY(e.pressure);
+      pvCtx.save();
+      pvCtx.fillStyle = state.mode === 'newcomen' ? 'rgba(56, 189, 248, 0.35)' : 'rgba(52, 211, 153, 0.35)';
+      pvCtx.beginPath();
+      pvCtx.arc(cx, cy, 9.5, 0, Math.PI * 2);
+      pvCtx.fill();
+      pvCtx.fillStyle = '#ffffff';
+      pvCtx.beginPath();
+      pvCtx.arc(cx, cy, 5, 0, Math.PI * 2);
+      pvCtx.fill();
+      pvCtx.strokeStyle = strokeCol;
+      pvCtx.lineWidth = 2.2;
+      pvCtx.stroke();
+      pvCtx.restore();
+    }
+
+    // ------------------------------------------------------------------------
+    // 8. 대시보드 수치 실시간 업데이트
+    // ------------------------------------------------------------------------
+    function updateDashboard() {
+      const e = state[state.mode];
+      const sp = SPEC[state.mode];
+
+      document.getElementById('dash-p').innerHTML = `${e.pressure.toFixed(1)} <span class="text-[11px] font-normal">kPa</span>`;
+      document.getElementById('dash-t').innerHTML = `${e.temp.toFixed(1)} <span class="text-[11px] font-normal">°C</span>`;
+      document.getElementById('dash-v').innerHTML = `${e.volume.toFixed(3)} <span class="text-[11px] font-normal">m³</span>`;
+
+      document.getElementById('dash-qin').textContent = `${e.qIn.toFixed(1)} kJ`;
+      document.getElementById('dash-qout').textContent = `${e.qOut.toFixed(1)} kJ`;
+      document.getElementById('dash-work').textContent = `${e.work.toFixed(1)} kJ`;
+
+      document.getElementById('dash-eff').textContent = e.efficiency.toFixed(1);
+      document.getElementById('cycle-count-label').textContent = `사이클: ${e.cycles}회 완료`;
+      document.getElementById('phase-badge').textContent = sp.phaseNames[e.phase];
+    }
+
+    // ------------------------------------------------------------------------
+    // 9. 탭별 개념 학습 설명 카드 (KaTeX 직접 렌더링으로 깨짐 완벽 차단)
+    // ------------------------------------------------------------------------
+    function updateConceptText(mode) {
+      const title = document.getElementById('concept-title');
+      const body = document.getElementById('concept-body');
+
+      if (mode === 'newcomen') {
+        title.textContent = '개념 학습: 토머스 뉴커먼의 대기압 증기기관 (1712)';
+        body.innerHTML = `
+          <div class="bg-slate-900/85 p-3.5 rounded-xl border border-slate-800">
+            <h3 class="font-bold text-sky-400 mb-2">1. 구조 및 작동 원리</h3>
+            <p>실린더에 수증기를 채운 뒤 <span class="text-sky-300 font-semibold">실린더 내부로 차가운 물을 직접 분사</span>하여 증기를 응축시킵니다. 내부 압력(${tex('P', '<i>P</i>')})이 대기압(${tex('101.3\\,\\mathrm{kPa}', '101.3 kPa')})보다 급격히 낮아지면 위쪽 대기압이 피스톤을 눌러 빔을 흔들고 광산 배수 펌프를 끌어올립니다.</p>
+          </div>
+          <div class="bg-slate-900/85 p-3.5 rounded-xl border border-slate-800">
+            <h3 class="font-bold text-red-400 mb-2"><span>2. 치명적 열 손실</span><span>(${tex('Q_{\\text{loss}}', '<i>Q</i><sub>loss</sub>')})</span></h3>
+            <p>매 사이클마다 찬물을 직접 뿌리기 때문에 <span class="text-red-300 font-semibold">두꺼운 쇠 실린더 벽면까지 차갑게 식어 버립니다.</span> 다음 사이클에서 새 증기가 들어오면 벽면을 다시 ${tex('100^{\\circ}\\mathrm{C}', '100°C')}로 데우는 데 ${tex('225\\,\\mathrm{kJ}', '225 kJ')}가량의 막대한 열량(${tex('Q_{\\text{loss}}', '<i>Q</i><sub>loss</sub>')})이 허비됩니다.</p>
+          </div>
+          <div class="bg-slate-900/85 p-3.5 rounded-xl border border-slate-800">
+            <h3 class="font-bold text-amber-400 mb-2"><span>3. 낮은 열효율</span><span>(${tex('e', '<i>e</i>')})</span><span>과 한계</span></h3>
+            <p>1사이클당 공급한 열량(${tex('Q_{\\text{in}} = 320.0\\,\\mathrm{kJ}', '<i>Q</i><sub>in</sub> = 320.0 kJ')}) 중 실제 일(${tex('W = 3.2\\,\\mathrm{kJ}', '<i>W</i> = 3.2 kJ')})로 바뀐 비율인 열효율은 <span class="text-amber-300">${tex('e = \\frac{W}{Q_{\\text{in}}} \\times 100\\% = 1.0\\%', '<i>e</i> = 1.0%')}</span>에 불과합니다. 석탄 소비량이 엄청나 탄광 근처 배수용으로만 제한적으로 쓰였습니다.</p>
+          </div>
+        `;
+      } else {
+        title.textContent = '개념 학습: 제임스 와트의 분리 응축기 증기기관 (1769)';
+        body.innerHTML = `
+          <div class="bg-slate-900/85 p-3.5 rounded-xl border border-slate-800">
+            <h3 class="font-bold text-emerald-400 mb-2">1. 핵심 개선: 독립 응축기</h3>
+            <p>찬물을 실린더에 직접 뿌리지 않고 밸브로 연결된 <span class="text-emerald-300 font-semibold">별도의 독립 응축기(냉각수조)</span>로 증기만 빼내어 응축시킵니다. 덕분에 주 실린더를 매번 식혔다 데우는 재가열 손실(${tex('Q_{\\text{loss}}', '<i>Q</i><sub>loss</sub>')})을 획기적으로 제거했습니다.</p>
+          </div>
+          <div class="bg-slate-900/85 p-3.5 rounded-xl border border-slate-800">
+            <h3 class="font-bold text-indigo-400 mb-2">2. 증기 재킷과 플라이휠</h3>
+            <p>실린더 외벽을 감싼 <span class="text-orange-300 font-semibold">증기 재킷</span>으로 항상 ${tex('100^{\\circ}\\mathrm{C}', '100°C')}를 유지하여 열 방출을 막고, 왕복 운동을 <span class="text-indigo-300 font-semibold">플라이휠</span>의 연속 회전 동력으로 전환해 공장·철도·선박으로 활용 범위를 넓혔습니다.</p>
+          </div>
+          <div class="bg-slate-900/85 p-3.5 rounded-xl border border-slate-800">
+            <h3 class="font-bold text-emerald-400 mb-2"><span>3. 열효율</span><span>(${tex('e', '<i>e</i>')})</span><span>4.5배 향상</span></h3>
+            <p>버려지는 열(${tex('Q_{\\text{out}} = 95.5\\,\\mathrm{kJ}', '<i>Q</i><sub>out</sub> = 95.5 kJ')})을 크게 줄여 ${tex('Q_{\\text{in}} = 100.0\\,\\mathrm{kJ}', '<i>Q</i><sub>in</sub> = 100.0 kJ')}만으로 ${tex('W = 4.5\\,\\mathrm{kJ}', '<i>W</i> = 4.5 kJ')}의 일을 수행합니다. 열효율이 <span class="text-emerald-300">${tex('e = \\frac{W}{Q_{\\text{in}}} \\times 100\\% = 4.5\\%', '<i>e</i> = 4.5%')}</span>로 높아지며 산업 혁명의 핵심 원동력이 되었습니다.</p>
+          </div>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
